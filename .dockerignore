@@ -1,7 +1,9 @@
 .git
-.env
+backend/.env
+backend/.env.local
 .venv
 __pycache__
+**/__pycache__/
 *.pyc
 *.pyo
 *.pyd
@@ -10,3 +12,11 @@ __pycache__
 media/
 docs/
 scrap/
+.remember/
+.claude/
+prompts/
+_snapshot_backup/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

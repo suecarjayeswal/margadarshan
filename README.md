@@ -60,8 +60,6 @@ Every existing system in this space ends at a dot on a map or a row in a databas
 
 ## 📊 Baseline Comparison — The Benchmark That Matters
 
-> [!NOTE]
-> The judges require an **explicit naive baseline** with a **clear, stated metric**. Here it is.
 
 ### Naive Baseline: Regex Keyword Matching
 
@@ -296,8 +294,6 @@ During the 2024 monsoon season, **Narayanghat–Mugling lost 143,319 person-hour
 
 ## ✈️ Offline-First Operation
 
-> [!IMPORTANT]
-> The hackathon requirement is *"core utilization of Gemma, not a standard API wrapper call"* and apps must *"perform live inference successfully during the judging demo"* (hackathon programme requirements). A cloud API on a Dhulikhel captive portal fails both.
 
 Margadarshan runs Gemma 4 locally via Ollama. During the demo, the laptop is in airplane mode. The entire pipeline — extraction, geocoding fallback via gazetteer, graph snapping, routing — executes without a network call.
 
