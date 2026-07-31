@@ -1,0 +1,32 @@
+{
+  "last_updated": "2026-07-31T10:04:17.992203Z",
+  "sources": [
+    {
+      "name": "GOV",
+      "source_type": "GOV",
+      "status": "ACTIVE_FRESH",
+      "last_fetch_at": "2026-07-31T10:04:17.992203Z",
+      "items_24h": 14,
+      "positive_24h": 10,
+      "fresh": true
+    },
+    {
+      "name": "FACEBOOK",
+      "source_type": "FACEBOOK",
+      "status": "ACTIVE_FRESH",
+      "last_fetch_at": "2026-07-31T10:04:17.992203Z",
+      "items_24h": 28,
+      "positive_24h": 18,
+      "fresh": true
+    },
+    {
+      "name": "SMS",
+      "source_type": "SMS",
+      "status": "ACTIVE_FRESH",
+      "last_fetch_at": "2026-07-31T10:04:17.992203Z",
+      "items_24h": 4,
+      "positive_24h": 3,
+      "fresh": true
+    }
+  ]
+}

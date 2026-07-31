@@ -1,0 +1,10 @@
+.env
+.env.example
+__pycache__
+*.pyc
+*.pyo
+.git
+uvicorn.log
+uvicorn_err.log
+data/active_events.json
+data/events_log.jsonl

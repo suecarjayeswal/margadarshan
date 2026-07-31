@@ -1,0 +1,2042 @@
+{
+  "SEG-a39850662d": {
+    "geometry": [
+      [
+        27.6935,
+        85.281
+      ],
+      [
+        27.69025,
+        85.267925
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N0",
+    "to_node": "N2"
+  },
+  "SEG-3f0aac2131": {
+    "geometry": [
+      [
+        27.6805,
+        85.2287
+      ],
+      [
+        27.68375,
+        85.241775
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N1",
+    "to_node": "N4"
+  },
+  "SEG-250f678f30": {
+    "geometry": [
+      [
+        27.6805,
+        85.2287
+      ],
+      [
+        27.67015,
+        85.21237500000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N1",
+    "to_node": "N6"
+  },
+  "SEG-4f0c81a133": {
+    "geometry": [
+      [
+        27.69025,
+        85.267925
+      ],
+      [
+        27.6935,
+        85.281
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N2",
+    "to_node": "N0"
+  },
+  "SEG-d7f546328a": {
+    "geometry": [
+      [
+        27.69025,
+        85.267925
+      ],
+      [
+        27.686999999999998,
+        85.25485
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N2",
+    "to_node": "N3"
+  },
+  "SEG-aaa80a1105": {
+    "geometry": [
+      [
+        27.686999999999998,
+        85.25485
+      ],
+      [
+        27.69025,
+        85.267925
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N3",
+    "to_node": "N2"
+  },
+  "SEG-d2138df405": {
+    "geometry": [
+      [
+        27.686999999999998,
+        85.25485
+      ],
+      [
+        27.68375,
+        85.241775
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N3",
+    "to_node": "N4"
+  },
+  "SEG-bc4c38c0e0": {
+    "geometry": [
+      [
+        27.68375,
+        85.241775
+      ],
+      [
+        27.686999999999998,
+        85.25485
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N4",
+    "to_node": "N3"
+  },
+  "SEG-1faf85c187": {
+    "geometry": [
+      [
+        27.68375,
+        85.241775
+      ],
+      [
+        27.6805,
+        85.2287
+      ]
+    ],
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N4",
+    "to_node": "N1"
+  },
+  "SEG-56f084cd5b": {
+    "geometry": [
+      [
+        27.6391,
+        85.1634
+      ],
+      [
+        27.649449999999998,
+        85.17972499999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N5",
+    "to_node": "N8"
+  },
+  "SEG-49541f70e6": {
+    "geometry": [
+      [
+        27.6391,
+        85.1634
+      ],
+      [
+        27.657725,
+        85.13499999999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N5",
+    "to_node": "N10"
+  },
+  "SEG-d3a43e751c": {
+    "geometry": [
+      [
+        27.67015,
+        85.21237500000001
+      ],
+      [
+        27.6805,
+        85.2287
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N6",
+    "to_node": "N1"
+  },
+  "SEG-6312dc96b3": {
+    "geometry": [
+      [
+        27.67015,
+        85.21237500000001
+      ],
+      [
+        27.659799999999997,
+        85.19605
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N6",
+    "to_node": "N7"
+  },
+  "SEG-401dc01529": {
+    "geometry": [
+      [
+        27.659799999999997,
+        85.19605
+      ],
+      [
+        27.67015,
+        85.21237500000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N7",
+    "to_node": "N6"
+  },
+  "SEG-2842e521d0": {
+    "geometry": [
+      [
+        27.659799999999997,
+        85.19605
+      ],
+      [
+        27.649449999999998,
+        85.17972499999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N7",
+    "to_node": "N8"
+  },
+  "SEG-ec0d0479a2": {
+    "geometry": [
+      [
+        27.649449999999998,
+        85.17972499999999
+      ],
+      [
+        27.659799999999997,
+        85.19605
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N8",
+    "to_node": "N7"
+  },
+  "SEG-85f6ef46a9": {
+    "geometry": [
+      [
+        27.649449999999998,
+        85.17972499999999
+      ],
+      [
+        27.6391,
+        85.1634
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N8",
+    "to_node": "N5"
+  },
+  "SEG-1290b074d6": {
+    "geometry": [
+      [
+        27.7136,
+        85.0498
+      ],
+      [
+        27.694975,
+        85.07820000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N9",
+    "to_node": "N12"
+  },
+  "SEG-a7aacea536": {
+    "geometry": [
+      [
+        27.7136,
+        85.0498
+      ],
+      [
+        27.715474999999998,
+        85.011125
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N9",
+    "to_node": "N14"
+  },
+  "SEG-f3bb15235e": {
+    "geometry": [
+      [
+        27.657725,
+        85.13499999999999
+      ],
+      [
+        27.6391,
+        85.1634
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N10",
+    "to_node": "N5"
+  },
+  "SEG-3699238006": {
+    "geometry": [
+      [
+        27.657725,
+        85.13499999999999
+      ],
+      [
+        27.67635,
+        85.1066
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N10",
+    "to_node": "N11"
+  },
+  "SEG-51ae732184": {
+    "geometry": [
+      [
+        27.67635,
+        85.1066
+      ],
+      [
+        27.657725,
+        85.13499999999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N11",
+    "to_node": "N10"
+  },
+  "SEG-d36e874b32": {
+    "geometry": [
+      [
+        27.67635,
+        85.1066
+      ],
+      [
+        27.694975,
+        85.07820000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N11",
+    "to_node": "N12"
+  },
+  "SEG-f700efe886": {
+    "geometry": [
+      [
+        27.694975,
+        85.07820000000001
+      ],
+      [
+        27.67635,
+        85.1066
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N12",
+    "to_node": "N11"
+  },
+  "SEG-50f0dde2cb": {
+    "geometry": [
+      [
+        27.694975,
+        85.07820000000001
+      ],
+      [
+        27.7136,
+        85.0498
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N12",
+    "to_node": "N9"
+  },
+  "SEG-85d98cf08b": {
+    "geometry": [
+      [
+        27.7211,
+        84.8951
+      ],
+      [
+        27.719225,
+        84.933775
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N13",
+    "to_node": "N16"
+  },
+  "SEG-0d954c39d7": {
+    "geometry": [
+      [
+        27.7211,
+        84.8951
+      ],
+      [
+        27.73805,
+        84.87049999999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N13",
+    "to_node": "N18"
+  },
+  "SEG-72575e0daa": {
+    "geometry": [
+      [
+        27.715474999999998,
+        85.011125
+      ],
+      [
+        27.7136,
+        85.0498
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N14",
+    "to_node": "N9"
+  },
+  "SEG-048adfcbb8": {
+    "geometry": [
+      [
+        27.715474999999998,
+        85.011125
+      ],
+      [
+        27.71735,
+        84.97245000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N14",
+    "to_node": "N15"
+  },
+  "SEG-cb53ac2876": {
+    "geometry": [
+      [
+        27.71735,
+        84.97245000000001
+      ],
+      [
+        27.715474999999998,
+        85.011125
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N15",
+    "to_node": "N14"
+  },
+  "SEG-95f4646f81": {
+    "geometry": [
+      [
+        27.71735,
+        84.97245000000001
+      ],
+      [
+        27.719225,
+        84.933775
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N15",
+    "to_node": "N16"
+  },
+  "SEG-750508ff42": {
+    "geometry": [
+      [
+        27.719225,
+        84.933775
+      ],
+      [
+        27.71735,
+        84.97245000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N16",
+    "to_node": "N15"
+  },
+  "SEG-3a4797baab": {
+    "geometry": [
+      [
+        27.719225,
+        84.933775
+      ],
+      [
+        27.7211,
+        84.8951
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N16",
+    "to_node": "N13"
+  },
+  "SEG-4cac282ef4": {
+    "geometry": [
+      [
+        27.7889,
+        84.7967
+      ],
+      [
+        27.77195,
+        84.82130000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N17",
+    "to_node": "N20"
+  },
+  "SEG-4589384737": {
+    "geometry": [
+      [
+        27.7889,
+        84.7967
+      ],
+      [
+        27.804025000000003,
+        84.75795
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N17",
+    "to_node": "N22"
+  },
+  "SEG-c2a4f96017": {
+    "geometry": [
+      [
+        27.73805,
+        84.87049999999999
+      ],
+      [
+        27.7211,
+        84.8951
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N18",
+    "to_node": "N13"
+  },
+  "SEG-4a847c7ea3": {
+    "geometry": [
+      [
+        27.73805,
+        84.87049999999999
+      ],
+      [
+        27.755000000000003,
+        84.8459
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N18",
+    "to_node": "N19"
+  },
+  "SEG-0256627efb": {
+    "geometry": [
+      [
+        27.755000000000003,
+        84.8459
+      ],
+      [
+        27.73805,
+        84.87049999999999
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N19",
+    "to_node": "N18"
+  },
+  "SEG-350119c3d8": {
+    "geometry": [
+      [
+        27.755000000000003,
+        84.8459
+      ],
+      [
+        27.77195,
+        84.82130000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N19",
+    "to_node": "N20"
+  },
+  "SEG-ed61d46a08": {
+    "geometry": [
+      [
+        27.77195,
+        84.82130000000001
+      ],
+      [
+        27.755000000000003,
+        84.8459
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N20",
+    "to_node": "N19"
+  },
+  "SEG-32298aa3cd": {
+    "geometry": [
+      [
+        27.77195,
+        84.82130000000001
+      ],
+      [
+        27.7889,
+        84.7967
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N20",
+    "to_node": "N17"
+  },
+  "SEG-db246b378c": {
+    "geometry": [
+      [
+        27.8494,
+        84.6417
+      ],
+      [
+        27.834274999999998,
+        84.68045000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N21",
+    "to_node": "N24"
+  },
+  "SEG-58fea8172d": {
+    "geometry": [
+      [
+        27.8494,
+        84.6417
+      ],
+      [
+        27.84865,
+        84.630725
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N21",
+    "to_node": "N26"
+  },
+  "SEG-bbe414e8a5": {
+    "geometry": [
+      [
+        27.804025000000003,
+        84.75795
+      ],
+      [
+        27.7889,
+        84.7967
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N22",
+    "to_node": "N17"
+  },
+  "SEG-9495a7961c": {
+    "geometry": [
+      [
+        27.804025000000003,
+        84.75795
+      ],
+      [
+        27.81915,
+        84.7192
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N22",
+    "to_node": "N23"
+  },
+  "SEG-70fd1fa3cb": {
+    "geometry": [
+      [
+        27.81915,
+        84.7192
+      ],
+      [
+        27.804025000000003,
+        84.75795
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N23",
+    "to_node": "N22"
+  },
+  "SEG-7c76396306": {
+    "geometry": [
+      [
+        27.81915,
+        84.7192
+      ],
+      [
+        27.834274999999998,
+        84.68045000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N23",
+    "to_node": "N24"
+  },
+  "SEG-363493fcc1": {
+    "geometry": [
+      [
+        27.834274999999998,
+        84.68045000000001
+      ],
+      [
+        27.81915,
+        84.7192
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N24",
+    "to_node": "N23"
+  },
+  "SEG-dd1a507787": {
+    "geometry": [
+      [
+        27.834274999999998,
+        84.68045000000001
+      ],
+      [
+        27.8494,
+        84.6417
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N24",
+    "to_node": "N21"
+  },
+  "SEG-5de97e9598": {
+    "geometry": [
+      [
+        27.8464,
+        84.5978
+      ],
+      [
+        27.84715,
+        84.60877500000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N25",
+    "to_node": "N28"
+  },
+  "SEG-6b331b9e0b": {
+    "geometry": [
+      [
+        27.8464,
+        84.5978
+      ],
+      [
+        27.84445,
+        84.58695
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N25",
+    "to_node": "N30"
+  },
+  "SEG-dd7cddcfcb": {
+    "geometry": [
+      [
+        27.84865,
+        84.630725
+      ],
+      [
+        27.8494,
+        84.6417
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N26",
+    "to_node": "N21"
+  },
+  "SEG-870cc102c7": {
+    "geometry": [
+      [
+        27.84865,
+        84.630725
+      ],
+      [
+        27.8479,
+        84.61975000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N26",
+    "to_node": "N27"
+  },
+  "SEG-a92c23e738": {
+    "geometry": [
+      [
+        27.8479,
+        84.61975000000001
+      ],
+      [
+        27.84865,
+        84.630725
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N27",
+    "to_node": "N26"
+  },
+  "SEG-05e64c192a": {
+    "geometry": [
+      [
+        27.8479,
+        84.61975000000001
+      ],
+      [
+        27.84715,
+        84.60877500000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N27",
+    "to_node": "N28"
+  },
+  "SEG-6a8ac794d7": {
+    "geometry": [
+      [
+        27.84715,
+        84.60877500000001
+      ],
+      [
+        27.8479,
+        84.61975000000001
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N28",
+    "to_node": "N27"
+  },
+  "SEG-2109baf564": {
+    "geometry": [
+      [
+        27.84715,
+        84.60877500000001
+      ],
+      [
+        27.8464,
+        84.5978
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N28",
+    "to_node": "N25"
+  },
+  "SEG-a14569a071": {
+    "geometry": [
+      [
+        27.8386,
+        84.5544
+      ],
+      [
+        27.84055,
+        84.56525
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N29",
+    "to_node": "N32"
+  },
+  "SEG-7aae52b363": {
+    "geometry": [
+      [
+        27.8386,
+        84.5544
+      ],
+      [
+        27.8007,
+        84.524175
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N29",
+    "to_node": "N34"
+  },
+  "SEG-20f12c2303": {
+    "geometry": [
+      [
+        27.84445,
+        84.58695
+      ],
+      [
+        27.8464,
+        84.5978
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N30",
+    "to_node": "N25"
+  },
+  "SEG-6836f0b39a": {
+    "geometry": [
+      [
+        27.84445,
+        84.58695
+      ],
+      [
+        27.8425,
+        84.5761
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N30",
+    "to_node": "N31"
+  },
+  "SEG-957b8dc22d": {
+    "geometry": [
+      [
+        27.8425,
+        84.5761
+      ],
+      [
+        27.84445,
+        84.58695
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N31",
+    "to_node": "N30"
+  },
+  "SEG-fc19430664": {
+    "geometry": [
+      [
+        27.8425,
+        84.5761
+      ],
+      [
+        27.84055,
+        84.56525
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N31",
+    "to_node": "N32"
+  },
+  "SEG-d8e8f46f11": {
+    "geometry": [
+      [
+        27.84055,
+        84.56525
+      ],
+      [
+        27.8425,
+        84.5761
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N32",
+    "to_node": "N31"
+  },
+  "SEG-b17a52d288": {
+    "geometry": [
+      [
+        27.84055,
+        84.56525
+      ],
+      [
+        27.8386,
+        84.5544
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N32",
+    "to_node": "N29"
+  },
+  "SEG-9603f51ca7": {
+    "geometry": [
+      [
+        27.687,
+        84.4335
+      ],
+      [
+        27.7249,
+        84.463725
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N33",
+    "to_node": "N36"
+  },
+  "SEG-3ad84faf5d": {
+    "geometry": [
+      [
+        27.687,
+        84.4335
+      ],
+      [
+        27.672,
+        84.413625
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N33",
+    "to_node": "N38"
+  },
+  "SEG-9f11b2cc1c": {
+    "geometry": [
+      [
+        27.8007,
+        84.524175
+      ],
+      [
+        27.8386,
+        84.5544
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N34",
+    "to_node": "N29"
+  },
+  "SEG-3ce21c07ce": {
+    "geometry": [
+      [
+        27.8007,
+        84.524175
+      ],
+      [
+        27.7628,
+        84.49395
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N34",
+    "to_node": "N35"
+  },
+  "SEG-53f07b81e1": {
+    "geometry": [
+      [
+        27.7628,
+        84.49395
+      ],
+      [
+        27.8007,
+        84.524175
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N35",
+    "to_node": "N34"
+  },
+  "SEG-b17253493e": {
+    "geometry": [
+      [
+        27.7628,
+        84.49395
+      ],
+      [
+        27.7249,
+        84.463725
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N35",
+    "to_node": "N36"
+  },
+  "SEG-443f84abfc": {
+    "geometry": [
+      [
+        27.7249,
+        84.463725
+      ],
+      [
+        27.7628,
+        84.49395
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N36",
+    "to_node": "N35"
+  },
+  "SEG-3d2b7a52f7": {
+    "geometry": [
+      [
+        27.7249,
+        84.463725
+      ],
+      [
+        27.687,
+        84.4335
+      ]
+    ],
+    "road_name": "Prithvi Highway",
+    "from_node": "N36",
+    "to_node": "N33"
+  },
+  "SEG-aa6059c979": {
+    "geometry": [
+      [
+        27.627,
+        84.354
+      ],
+      [
+        27.642,
+        84.373875
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N37",
+    "to_node": "N40"
+  },
+  "SEG-7412210020": {
+    "geometry": [
+      [
+        27.627,
+        84.354
+      ],
+      [
+        27.6388,
+        84.344675
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N37",
+    "to_node": "N42"
+  },
+  "SEG-48906fa272": {
+    "geometry": [
+      [
+        27.672,
+        84.413625
+      ],
+      [
+        27.687,
+        84.4335
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N38",
+    "to_node": "N33"
+  },
+  "SEG-4988da25ad": {
+    "geometry": [
+      [
+        27.672,
+        84.413625
+      ],
+      [
+        27.657,
+        84.39375
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N38",
+    "to_node": "N39"
+  },
+  "SEG-39a0c94dcc": {
+    "geometry": [
+      [
+        27.657,
+        84.39375
+      ],
+      [
+        27.672,
+        84.413625
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N39",
+    "to_node": "N38"
+  },
+  "SEG-f5f13dc425": {
+    "geometry": [
+      [
+        27.657,
+        84.39375
+      ],
+      [
+        27.642,
+        84.373875
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N39",
+    "to_node": "N40"
+  },
+  "SEG-b98d3c75ce": {
+    "geometry": [
+      [
+        27.642,
+        84.373875
+      ],
+      [
+        27.657,
+        84.39375
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N40",
+    "to_node": "N39"
+  },
+  "SEG-ef0592de4f": {
+    "geometry": [
+      [
+        27.642,
+        84.373875
+      ],
+      [
+        27.627,
+        84.354
+      ]
+    ],
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N40",
+    "to_node": "N37"
+  },
+  "SEG-748dade155": {
+    "geometry": [
+      [
+        27.6742,
+        84.3167
+      ],
+      [
+        27.662399999999998,
+        84.326025
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N41",
+    "to_node": "N44"
+  },
+  "SEG-63ac0aba3a": {
+    "geometry": [
+      [
+        27.6742,
+        84.3167
+      ],
+      [
+        27.675725,
+        84.295225
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N41",
+    "to_node": "N46"
+  },
+  "SEG-a409e3af57": {
+    "geometry": [
+      [
+        27.6388,
+        84.344675
+      ],
+      [
+        27.627,
+        84.354
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N42",
+    "to_node": "N37"
+  },
+  "SEG-be57b7468f": {
+    "geometry": [
+      [
+        27.6388,
+        84.344675
+      ],
+      [
+        27.650599999999997,
+        84.33535
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N42",
+    "to_node": "N43"
+  },
+  "SEG-71ea6e04da": {
+    "geometry": [
+      [
+        27.650599999999997,
+        84.33535
+      ],
+      [
+        27.6388,
+        84.344675
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N43",
+    "to_node": "N42"
+  },
+  "SEG-e01a70c7d8": {
+    "geometry": [
+      [
+        27.650599999999997,
+        84.33535
+      ],
+      [
+        27.662399999999998,
+        84.326025
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N43",
+    "to_node": "N44"
+  },
+  "SEG-6e77a89620": {
+    "geometry": [
+      [
+        27.662399999999998,
+        84.326025
+      ],
+      [
+        27.650599999999997,
+        84.33535
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N44",
+    "to_node": "N43"
+  },
+  "SEG-9e177e4a6b": {
+    "geometry": [
+      [
+        27.662399999999998,
+        84.326025
+      ],
+      [
+        27.6742,
+        84.3167
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N44",
+    "to_node": "N41"
+  },
+  "SEG-06caa99324": {
+    "geometry": [
+      [
+        27.6803,
+        84.2308
+      ],
+      [
+        27.678774999999998,
+        84.252275
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N45",
+    "to_node": "N48"
+  },
+  "SEG-fa1525af63": {
+    "geometry": [
+      [
+        27.6803,
+        84.2308
+      ],
+      [
+        27.6728,
+        84.19720000000001
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N45",
+    "to_node": "N50"
+  },
+  "SEG-d2473c39fd": {
+    "geometry": [
+      [
+        27.675725,
+        84.295225
+      ],
+      [
+        27.6742,
+        84.3167
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N46",
+    "to_node": "N41"
+  },
+  "SEG-a886b93e1a": {
+    "geometry": [
+      [
+        27.675725,
+        84.295225
+      ],
+      [
+        27.67725,
+        84.27375
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N46",
+    "to_node": "N47"
+  },
+  "SEG-499df12d00": {
+    "geometry": [
+      [
+        27.67725,
+        84.27375
+      ],
+      [
+        27.675725,
+        84.295225
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N47",
+    "to_node": "N46"
+  },
+  "SEG-bca88b56c8": {
+    "geometry": [
+      [
+        27.67725,
+        84.27375
+      ],
+      [
+        27.678774999999998,
+        84.252275
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N47",
+    "to_node": "N48"
+  },
+  "SEG-b7a905b9a5": {
+    "geometry": [
+      [
+        27.678774999999998,
+        84.252275
+      ],
+      [
+        27.67725,
+        84.27375
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N48",
+    "to_node": "N47"
+  },
+  "SEG-8e25f13cca": {
+    "geometry": [
+      [
+        27.678774999999998,
+        84.252275
+      ],
+      [
+        27.6803,
+        84.2308
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N48",
+    "to_node": "N45"
+  },
+  "SEG-1474f7417b": {
+    "geometry": [
+      [
+        27.6503,
+        84.0964
+      ],
+      [
+        27.6578,
+        84.13
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N49",
+    "to_node": "N52"
+  },
+  "SEG-3066495c60": {
+    "geometry": [
+      [
+        27.6503,
+        84.0964
+      ],
+      [
+        27.647975000000002,
+        84.0673
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N49",
+    "to_node": "N54"
+  },
+  "SEG-a45960068c": {
+    "geometry": [
+      [
+        27.6728,
+        84.19720000000001
+      ],
+      [
+        27.6803,
+        84.2308
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N50",
+    "to_node": "N45"
+  },
+  "SEG-d3bb2ad634": {
+    "geometry": [
+      [
+        27.6728,
+        84.19720000000001
+      ],
+      [
+        27.665300000000002,
+        84.1636
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N50",
+    "to_node": "N51"
+  },
+  "SEG-4bfe6aaab8": {
+    "geometry": [
+      [
+        27.665300000000002,
+        84.1636
+      ],
+      [
+        27.6728,
+        84.19720000000001
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N51",
+    "to_node": "N50"
+  },
+  "SEG-6a03dad209": {
+    "geometry": [
+      [
+        27.665300000000002,
+        84.1636
+      ],
+      [
+        27.6578,
+        84.13
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N51",
+    "to_node": "N52"
+  },
+  "SEG-c46ae20e00": {
+    "geometry": [
+      [
+        27.6578,
+        84.13
+      ],
+      [
+        27.665300000000002,
+        84.1636
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N52",
+    "to_node": "N51"
+  },
+  "SEG-94fae60afb": {
+    "geometry": [
+      [
+        27.6578,
+        84.13
+      ],
+      [
+        27.6503,
+        84.0964
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N52",
+    "to_node": "N49"
+  },
+  "SEG-0f818ba6fd": {
+    "geometry": [
+      [
+        27.641,
+        83.98
+      ],
+      [
+        27.643324999999997,
+        84.0091
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N53",
+    "to_node": "N56"
+  },
+  "SEG-8cd8862547": {
+    "geometry": [
+      [
+        27.641,
+        83.98
+      ],
+      [
+        27.63665,
+        83.97675000000001
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N53",
+    "to_node": "N58"
+  },
+  "SEG-cd8e1a4f47": {
+    "geometry": [
+      [
+        27.647975000000002,
+        84.0673
+      ],
+      [
+        27.6503,
+        84.0964
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N54",
+    "to_node": "N49"
+  },
+  "SEG-da73edd77e": {
+    "geometry": [
+      [
+        27.647975000000002,
+        84.0673
+      ],
+      [
+        27.64565,
+        84.0382
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N54",
+    "to_node": "N55"
+  },
+  "SEG-689d02cf61": {
+    "geometry": [
+      [
+        27.64565,
+        84.0382
+      ],
+      [
+        27.647975000000002,
+        84.0673
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N55",
+    "to_node": "N54"
+  },
+  "SEG-e547ccfa5b": {
+    "geometry": [
+      [
+        27.64565,
+        84.0382
+      ],
+      [
+        27.643324999999997,
+        84.0091
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N55",
+    "to_node": "N56"
+  },
+  "SEG-347f94ce13": {
+    "geometry": [
+      [
+        27.643324999999997,
+        84.0091
+      ],
+      [
+        27.64565,
+        84.0382
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N56",
+    "to_node": "N55"
+  },
+  "SEG-1cf166cfb8": {
+    "geometry": [
+      [
+        27.643324999999997,
+        84.0091
+      ],
+      [
+        27.641,
+        83.98
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N56",
+    "to_node": "N53"
+  },
+  "SEG-c1ff988573": {
+    "geometry": [
+      [
+        27.6236,
+        83.967
+      ],
+      [
+        27.62795,
+        83.97025
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N57",
+    "to_node": "N60"
+  },
+  "SEG-6e711e84d2": {
+    "geometry": [
+      [
+        27.6236,
+        83.967
+      ],
+      [
+        27.63395,
+        83.9015
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N57",
+    "to_node": "N62"
+  },
+  "SEG-2dbb497436": {
+    "geometry": [
+      [
+        27.63665,
+        83.97675000000001
+      ],
+      [
+        27.641,
+        83.98
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N58",
+    "to_node": "N53"
+  },
+  "SEG-879d4d90bb": {
+    "geometry": [
+      [
+        27.63665,
+        83.97675000000001
+      ],
+      [
+        27.6323,
+        83.9735
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N58",
+    "to_node": "N59"
+  },
+  "SEG-9009d14009": {
+    "geometry": [
+      [
+        27.6323,
+        83.9735
+      ],
+      [
+        27.63665,
+        83.97675000000001
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N59",
+    "to_node": "N58"
+  },
+  "SEG-9dedccc238": {
+    "geometry": [
+      [
+        27.6323,
+        83.9735
+      ],
+      [
+        27.62795,
+        83.97025
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N59",
+    "to_node": "N60"
+  },
+  "SEG-96c6a1e33a": {
+    "geometry": [
+      [
+        27.62795,
+        83.97025
+      ],
+      [
+        27.6323,
+        83.9735
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N60",
+    "to_node": "N59"
+  },
+  "SEG-34a03f8abe": {
+    "geometry": [
+      [
+        27.62795,
+        83.97025
+      ],
+      [
+        27.6236,
+        83.967
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N60",
+    "to_node": "N57"
+  },
+  "SEG-04478d4f31": {
+    "geometry": [
+      [
+        27.665,
+        83.705
+      ],
+      [
+        27.65465,
+        83.7705
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N61",
+    "to_node": "N64"
+  },
+  "SEG-c1d76f6a96": {
+    "geometry": [
+      [
+        27.665,
+        83.705
+      ],
+      [
+        27.67375,
+        83.6409
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N61",
+    "to_node": "N66"
+  },
+  "SEG-9d3bbd5198": {
+    "geometry": [
+      [
+        27.63395,
+        83.9015
+      ],
+      [
+        27.6236,
+        83.967
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N62",
+    "to_node": "N57"
+  },
+  "SEG-b8bd7018c0": {
+    "geometry": [
+      [
+        27.63395,
+        83.9015
+      ],
+      [
+        27.6443,
+        83.836
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N62",
+    "to_node": "N63"
+  },
+  "SEG-7f066f4592": {
+    "geometry": [
+      [
+        27.6443,
+        83.836
+      ],
+      [
+        27.63395,
+        83.9015
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N63",
+    "to_node": "N62"
+  },
+  "SEG-9b0e7dd4e1": {
+    "geometry": [
+      [
+        27.6443,
+        83.836
+      ],
+      [
+        27.65465,
+        83.7705
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N63",
+    "to_node": "N64"
+  },
+  "SEG-3fb1934ef0": {
+    "geometry": [
+      [
+        27.65465,
+        83.7705
+      ],
+      [
+        27.6443,
+        83.836
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N64",
+    "to_node": "N63"
+  },
+  "SEG-48b09dea96": {
+    "geometry": [
+      [
+        27.65465,
+        83.7705
+      ],
+      [
+        27.665,
+        83.705
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N64",
+    "to_node": "N61"
+  },
+  "SEG-449cf83809": {
+    "geometry": [
+      [
+        27.7,
+        83.4486
+      ],
+      [
+        27.69125,
+        83.5127
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N65",
+    "to_node": "N68"
+  },
+  "SEG-62b479ae2e": {
+    "geometry": [
+      [
+        27.67375,
+        83.6409
+      ],
+      [
+        27.665,
+        83.705
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N66",
+    "to_node": "N61"
+  },
+  "SEG-e0f840bd84": {
+    "geometry": [
+      [
+        27.67375,
+        83.6409
+      ],
+      [
+        27.682499999999997,
+        83.57679999999999
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N66",
+    "to_node": "N67"
+  },
+  "SEG-4335315651": {
+    "geometry": [
+      [
+        27.682499999999997,
+        83.57679999999999
+      ],
+      [
+        27.67375,
+        83.6409
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N67",
+    "to_node": "N66"
+  },
+  "SEG-933ac25fa9": {
+    "geometry": [
+      [
+        27.682499999999997,
+        83.57679999999999
+      ],
+      [
+        27.69125,
+        83.5127
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N67",
+    "to_node": "N68"
+  },
+  "SEG-d98bb86a56": {
+    "geometry": [
+      [
+        27.69125,
+        83.5127
+      ],
+      [
+        27.682499999999997,
+        83.57679999999999
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N68",
+    "to_node": "N67"
+  },
+  "SEG-fa35b02ec5": {
+    "geometry": [
+      [
+        27.69125,
+        83.5127
+      ],
+      [
+        27.7,
+        83.4486
+      ]
+    ],
+    "road_name": "Mahendra Highway",
+    "from_node": "N68",
+    "to_node": "N65"
+  }
+}

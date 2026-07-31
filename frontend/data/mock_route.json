@@ -1,0 +1,10 @@
+{"source":"Kathmandu","destination":"Butwal","polyline":"27.7172,85.3240;27.7000,85.2000;27.7100,85.1100;27.8500,84.6200;27.7800,84.4800;27.7000,84.4300;27.6500,84.1200;27.6800,83.4700",
+ "segments":[
+   {"segment_id":"SEG-001","status":"CLEAR","name":"Kathmandu – Naubise","coordinates":[[27.7172,85.3240],[27.7000,85.2000],[27.7100,85.1100]]},
+   {"segment_id":"SEG-014","status":"IMPACTED","name":"Muglin – Narayanghat",
+    "coordinates":[[27.7100,85.1100],[27.8500,84.6200],[27.7800,84.4800],[27.7000,84.4300]],
+    "event":{"id":"EVT-014","type":"LANDSLIDE","title":"Landslide at Muglin 15-Kilo","location_raw":"Muglin-Narayanghat road section near 15 Kilo","since":"2026-07-31T05:02:00Z","expires_in":null,
+              "confidence":0.81,"source":"RONB Facebook",
+              "reverify":{"action":"CONTACT","target":"DoR Division Office, Butwal (+977-71-540123)",
+                          "reason":"no update in 8h, blockage active"}}}
+ ]}

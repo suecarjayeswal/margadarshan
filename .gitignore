@@ -1,0 +1,48 @@
+# Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+scrap/
+prompts/
+docs/deep-dive/
+docs/hackathon/
+docs/hackathon/
+
+
+# Logs & Temporary Execution Files
+*.log
+uvicorn.log
+uvicorn_err.log
+run.log
+run2.log
+
+# Environment & Secret Keys
+.env
+.env.example
+.env.local
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+.claude/
+.remember/
+*.swp
+*.swo
+
+# Project Backups & Raw Scrap Artifacts
+scrap/
+docs/hackathon/
+_snapshot_backup/
+*.zip
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+kaggle-writeup-draft.md

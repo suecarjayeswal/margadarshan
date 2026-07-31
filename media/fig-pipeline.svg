@@ -1,0 +1,180 @@
+<svg viewBox="0 0 1400 580" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',system-ui,-apple-system,sans-serif">
+  <defs>
+    <marker id="a0" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#334155"/></marker>
+    <marker id="a1" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed"/></marker>
+    <marker id="a2" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#10b981"/></marker>
+    <marker id="a3" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#dc2626"/></marker>
+    <marker id="a4" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#6d28d9"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="580" fill="#060d1a"/>
+
+  <!-- Header -->
+  <text x="700" y="36" text-anchor="middle" fill="#1e3a5f" font-size="10" letter-spacing="4" font-weight="500">MARGADARSHAN · GEMMA 4 (31B) · NEPAL ROAD DISRUPTION INTELLIGENCE</text>
+  <text x="700" y="65" text-anchor="middle" fill="#e2e8f0" font-size="19" font-weight="700" letter-spacing="-0.3">Gemma Intelligence Pipeline: Raw Signal → Live Disruption Map</text>
+  <line x1="60" y1="80" x2="1340" y2="80" stroke="#0f1f38" stroke-width="1"/>
+
+  <!-- Gemma glow region (behind stages 3-5) -->
+  <rect x="482" y="84" width="657" height="178" rx="14" fill="#1e0b4d" opacity="0.28"/>
+  <text x="810" y="98" text-anchor="middle" fill="#5b21b6" font-size="8.5" letter-spacing="3">✦ GEMMA 4 (31B) INFERENCE STAGES</text>
+
+  <!-- ═══ STAGE 1: RAW SIGNAL ═══ x=60, w=195 -->
+  <rect x="60" y="95" width="195" height="157" rx="8" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <rect x="60" y="95" width="195" height="5" rx="2.5" fill="#475569"/>
+  <text x="157" y="119" text-anchor="middle" fill="#4b5563" font-size="9.5" letter-spacing="2.5">INPUT SIGNALS</text>
+  <text x="157" y="141" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">Raw Text</text>
+  <text x="70" y="162" fill="#4b5563" font-size="10.5">• Facebook RONB · Kantipur</text>
+  <text x="70" y="180" fill="#4b5563" font-size="10.5">• Police &amp; DoR Notices</text>
+  <text x="70" y="198" fill="#4b5563" font-size="10.5">• SMS / Direct Feed</text>
+  <text x="70" y="216" fill="#4b5563" font-size="10.5">• Devanagari + English</text>
+  <text x="70" y="238" fill="#374151" font-size="9.5">raw, noisy, unstructured</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="255" y1="173" x2="275" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#a0)"/>
+
+  <!-- ═══ STAGE 2: 2-PASS FILTER ═══ x=277, w=195 -->
+  <rect x="277" y="95" width="195" height="157" rx="8" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <rect x="277" y="95" width="195" height="5" rx="2.5" fill="#d97706"/>
+  <text x="374" y="119" text-anchor="middle" fill="#b45309" font-size="9.5" letter-spacing="2">2-PASS FILTER</text>
+  <text x="374" y="141" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Smart Content Gate</text>
+  <text x="287" y="163" fill="#4b5563" font-size="10">Pass 1: Regex meme / ad / age gate</text>
+  <text x="287" y="181" fill="#4b5563" font-size="10">Pass 2: Gemma safeguard screen</text>
+  <!-- PASS / REJECT pills -->
+  <rect x="287" y="192" width="50" height="17" rx="4" fill="#052e16"/>
+  <text x="312" y="204" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="700">✓ PASS</text>
+  <rect x="345" y="192" width="62" height="17" rx="4" fill="#2d0505"/>
+  <text x="376" y="204" text-anchor="middle" fill="#ef4444" font-size="9.5" font-weight="700">✗ REJECT</text>
+  <text x="287" y="232" fill="#374151" font-size="9.5">prompt injection · surreal · historical</text>
+
+  <!-- Reject branch arrow -->
+  <path d="M374,252 L374,275" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a3)"/>
+  <!-- Reject card -->
+  <rect x="282" y="275" width="184" height="48" rx="6" fill="#1c0505" stroke="#7f1d1d" stroke-width="1"/>
+  <text x="374" y="296" text-anchor="middle" fill="#f87171" font-size="11" font-weight="600">🛡 Safeguard Alarm Banner</text>
+  <text x="374" y="313" text-anchor="middle" fill="#6b7280" font-size="9.5">Blocked · UI intercept cue displayed</text>
+
+  <!-- Pass arrow 2→3 -->
+  <line x1="472" y1="162" x2="492" y2="162" stroke="#10b981" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="482" y="155" text-anchor="middle" fill="#059669" font-size="8.5">pass</text>
+
+  <!-- ═══ STAGE 3: G_use_extract ═══ x=494, w=195 -->
+  <rect x="494" y="103" width="195" height="157" rx="8" fill="#110a2b" stroke="#4c1d95" stroke-width="1"/>
+  <rect x="494" y="103" width="195" height="5" rx="2.5" fill="#7c3aed"/>
+  <text x="591" y="127" text-anchor="middle" fill="#8b5cf6" font-size="9.5" letter-spacing="2">G_use_extract</text>
+  <text x="591" y="149" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Slot Extraction</text>
+  <text x="504" y="170" fill="#6b7280" font-size="10">→ event_type: FLOOD | LANDSLIDE</text>
+  <text x="504" y="188" fill="#6b7280" font-size="10">→ location_raw + location_kind</text>
+  <text x="504" y="206" fill="#6b7280" font-size="10">→ is_negation · confidence</text>
+  <text x="504" y="224" fill="#6b7280" font-size="10">→ is_future_warning (forecast)</text>
+  <text x="504" y="244" fill="#374151" font-size="9.5">negation-aware + Devanagari</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="689" y1="173" x2="709" y2="173" stroke="#7c3aed" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- ═══ STAGE 4: G_use_geoTag ═══ x=711, w=195 -->
+  <rect x="711" y="103" width="195" height="157" rx="8" fill="#110a2b" stroke="#4c1d95" stroke-width="1"/>
+  <rect x="711" y="103" width="195" height="5" rx="2.5" fill="#7c3aed"/>
+  <text x="808" y="127" text-anchor="middle" fill="#8b5cf6" font-size="9.5" letter-spacing="2">G_use_geoTag</text>
+  <text x="808" y="149" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Maps Tool Calling</text>
+  <!-- Tool call pills -->
+  <rect x="716" y="157" width="115" height="15" rx="3" fill="#0c2a4a"/>
+  <text x="773" y="168" text-anchor="middle" fill="#38bdf8" font-size="8.5">lookup_nepal_hotspot ↗</text>
+  <rect x="835" y="157" width="66" height="15" rx="3" fill="#0c2a4a"/>
+  <text x="868" y="168" text-anchor="middle" fill="#38bdf8" font-size="8.5">find_segments</text>
+  <rect x="716" y="176" width="85" height="15" rx="3" fill="#0c2a4a"/>
+  <text x="758" y="187" text-anchor="middle" fill="#38bdf8" font-size="8.5">geocode_place</text>
+  <rect x="806" y="176" width="68" height="15" rx="3" fill="#0c2a4a"/>
+  <text x="840" y="187" text-anchor="middle" fill="#38bdf8" font-size="8.5">find_route</text>
+  <text x="721" y="212" fill="#6b7280" font-size="10">→ segment_ids on OSM graph</text>
+  <text x="721" y="230" fill="#6b7280" font-size="10">→ 36+ hotspot registry</text>
+  <text x="721" y="248" fill="#374151" font-size="9.5">Haversine spatial snapping</text>
+
+  <!-- Arrow 4→5 -->
+  <line x1="906" y1="173" x2="926" y2="173" stroke="#7c3aed" stroke-width="2" marker-end="url(#a1)"/>
+
+  <!-- ═══ STAGE 5: G_use_temporalRange ═══ x=928, w=195 -->
+  <rect x="928" y="103" width="195" height="157" rx="8" fill="#110a2b" stroke="#4c1d95" stroke-width="1"/>
+  <rect x="928" y="103" width="195" height="5" rx="2.5" fill="#7c3aed"/>
+  <text x="1025" y="127" text-anchor="middle" fill="#8b5cf6" font-size="9.5" letter-spacing="2">G_use_temporalRange</text>
+  <text x="1025" y="149" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Time Window</text>
+  <text x="938" y="170" fill="#6b7280" font-size="10">explicit: "till 9 AM" → exact</text>
+  <text x="938" y="188" fill="#6b7280" font-size="10">typical: FLOOD=18h / ACC=1h</text>
+  <text x="938" y="206" fill="#6b7280" font-size="10">null: LANDSLIDE → escalates</text>
+  <text x="938" y="224" fill="#6b7280" font-size="10">future: "next 2h" → offset</text>
+  <text x="938" y="244" fill="#374151" font-size="9.5">basis: explicit | typical | null</text>
+
+  <!-- Arrow 5→6 -->
+  <line x1="1123" y1="173" x2="1143" y2="173" stroke="#10b981" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- ═══ STAGE 6: LIVE OUTPUT ═══ x=1145, w=195 -->
+  <rect x="1145" y="95" width="195" height="157" rx="8" fill="#0a1f15" stroke="#065f46" stroke-width="1"/>
+  <rect x="1145" y="95" width="195" height="5" rx="2.5" fill="#10b981"/>
+  <text x="1242" y="119" text-anchor="middle" fill="#059669" font-size="9.5" letter-spacing="2">LIVE OUTPUT</text>
+  <text x="1242" y="141" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">Map + Public API</text>
+  <text x="1155" y="162" fill="#4b5563" font-size="10.5">→ Leaflet dark map UI</text>
+  <text x="1155" y="180" fill="#4b5563" font-size="10.5">→ Gantt timeline dashboard</text>
+  <text x="1155" y="198" fill="#4b5563" font-size="10.5">→ GTFS-RT / WGS84 feed</text>
+  <text x="1155" y="216" fill="#4b5563" font-size="10.5">→ /api/v1/public/events</text>
+  <text x="1155" y="234" fill="#4b5563" font-size="10.5">→ Waze · Pathao · NAXA</text>
+
+  <!-- ═══ DIVIDER ═══ -->
+  <line x1="60" y1="338" x2="1340" y2="338" stroke="#0f1f38" stroke-width="1" stroke-dasharray="8,5"/>
+  <rect x="568" y="329" width="264" height="18" rx="4" fill="#060d1a"/>
+  <text x="700" y="342" text-anchor="middle" fill="#1e3a5f" font-size="9" letter-spacing="3.5">BACKGROUND INTELLIGENCE LOOPS</text>
+
+  <!-- ═══ AUDIT LOG SOURCE ═══ -->
+  <rect x="60" y="358" width="130" height="44" rx="6" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="125" y="376" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="500">events_log.jsonl</text>
+  <text x="125" y="393" text-anchor="middle" fill="#334155" font-size="9">pipeline audit trail</text>
+
+  <!-- ═══ G_use_improveFilter ═══ -->
+  <line x1="190" y1="380" x2="228" y2="380" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a4)"/>
+  <rect x="230" y="350" width="212" height="62" rx="7" fill="#0c0a1a" stroke="#4c1d95" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="336" y="371" text-anchor="middle" fill="#a78bfa" font-size="10">✦ G_use_improveFilter</text>
+  <text x="336" y="389" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Self-Improving Gazetteer</text>
+  <text x="336" y="404" text-anchor="middle" fill="#6b7280" font-size="9.5">Mines logs · Proposes alias candidates</text>
+  <line x1="442" y1="380" x2="480" y2="380" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a4)"/>
+  <rect x="482" y="362" width="168" height="36" rx="5" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="566" y="378" text-anchor="middle" fill="#475569" font-size="9.5">gazetteer_candidates.json</text>
+  <text x="566" y="392" text-anchor="middle" fill="#374151" font-size="9">Human review · Never auto-merged</text>
+
+  <!-- ═══ OVERDUE TRIGGER ═══ -->
+  <rect x="700" y="358" width="140" height="44" rx="6" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="770" y="376" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="500">Overdue Events</text>
+  <text x="770" y="393" text-anchor="middle" fill="#f59e0b" font-size="9">⏱ past estimated_end</text>
+
+  <!-- ═══ G_use_reverify ═══ -->
+  <line x1="840" y1="380" x2="878" y2="380" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a4)"/>
+  <rect x="880" y="350" width="212" height="62" rx="7" fill="#0c0a1a" stroke="#4c1d95" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="986" y="371" text-anchor="middle" fill="#a78bfa" font-size="10">✦ G_use_reverify</text>
+  <text x="986" y="389" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Status Update Trigger</text>
+  <text x="986" y="404" text-anchor="middle" fill="#6b7280" font-size="9.5">Escalation advisory · No auto-calls ever</text>
+  <line x1="1092" y1="380" x2="1130" y2="380" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a4)"/>
+  <rect x="1132" y="362" width="175" height="36" rx="5" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="1219" y="378" text-anchor="middle" fill="#475569" font-size="9.5">Operator dashboard alert</text>
+  <text x="1219" y="392" text-anchor="middle" fill="#374151" font-size="9">Contact DoR / Police division</text>
+
+  <!-- ═══ STATS BAR ═══ -->
+  <rect x="0" y="450" width="1400" height="130" fill="#020910"/>
+  <line x1="0" y1="450" x2="1400" y2="450" stroke="#0d1f38" stroke-width="1"/>
+
+  <text x="175" y="485" text-anchor="middle" fill="#1e3a5f" font-size="9.5" letter-spacing="2.5">LATENCY</text>
+  <text x="175" y="519" text-anchor="middle" fill="#10b981" font-size="33" font-weight="800">&lt; 3s</text>
+  <text x="175" y="539" text-anchor="middle" fill="#374151" font-size="10">end-to-end ingestion</text>
+  <line x1="350" y1="464" x2="350" y2="530" stroke="#0f1f38" stroke-width="1"/>
+
+  <text x="525" y="485" text-anchor="middle" fill="#1e3a5f" font-size="9.5" letter-spacing="2.5">HOTSPOT REGISTRY</text>
+  <text x="525" y="519" text-anchor="middle" fill="#3b82f6" font-size="33" font-weight="800">36+</text>
+  <text x="525" y="539" text-anchor="middle" fill="#374151" font-size="10">curated Nepal locations</text>
+  <line x1="700" y1="464" x2="700" y2="530" stroke="#0f1f38" stroke-width="1"/>
+
+  <text x="875" y="485" text-anchor="middle" fill="#1e3a5f" font-size="9.5" letter-spacing="2.5">OSM ROAD GRAPH</text>
+  <text x="875" y="519" text-anchor="middle" fill="#8b5cf6" font-size="33" font-weight="800">136</text>
+  <text x="875" y="539" text-anchor="middle" fill="#374151" font-size="10">highway segments indexed</text>
+  <line x1="1050" y1="464" x2="1050" y2="530" stroke="#0f1f38" stroke-width="1"/>
+
+  <text x="1225" y="485" text-anchor="middle" fill="#1e3a5f" font-size="9.5" letter-spacing="2.5">MONSOON IMPACT</text>
+  <text x="1225" y="519" text-anchor="middle" fill="#f59e0b" font-size="33" font-weight="800">143K+</text>
+  <text x="1225" y="539" text-anchor="middle" fill="#374151" font-size="10">person-hours lost annually</text>
+</svg>

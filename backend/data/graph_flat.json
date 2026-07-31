@@ -1,0 +1,1090 @@
+[
+  {
+    "segment_id": "SEG-a39850662d",
+    "midpoint_lat": 27.691875,
+    "midpoint_lon": 85.2744625,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N0",
+    "to_node": "N2"
+  },
+  {
+    "segment_id": "SEG-3f0aac2131",
+    "midpoint_lat": 27.682125,
+    "midpoint_lon": 85.23523750000001,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N1",
+    "to_node": "N4"
+  },
+  {
+    "segment_id": "SEG-250f678f30",
+    "midpoint_lat": 27.675325,
+    "midpoint_lon": 85.2205375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N1",
+    "to_node": "N6"
+  },
+  {
+    "segment_id": "SEG-4f0c81a133",
+    "midpoint_lat": 27.691875,
+    "midpoint_lon": 85.2744625,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N2",
+    "to_node": "N0"
+  },
+  {
+    "segment_id": "SEG-d7f546328a",
+    "midpoint_lat": 27.688625,
+    "midpoint_lon": 85.26138750000001,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N2",
+    "to_node": "N3"
+  },
+  {
+    "segment_id": "SEG-aaa80a1105",
+    "midpoint_lat": 27.688625,
+    "midpoint_lon": 85.26138750000001,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N3",
+    "to_node": "N2"
+  },
+  {
+    "segment_id": "SEG-d2138df405",
+    "midpoint_lat": 27.685375,
+    "midpoint_lon": 85.2483125,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N3",
+    "to_node": "N4"
+  },
+  {
+    "segment_id": "SEG-bc4c38c0e0",
+    "midpoint_lat": 27.685375,
+    "midpoint_lon": 85.2483125,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N4",
+    "to_node": "N3"
+  },
+  {
+    "segment_id": "SEG-1faf85c187",
+    "midpoint_lat": 27.682125,
+    "midpoint_lon": 85.23523750000001,
+    "road_name": "Tribhuvan Highway/Prithvi Highway",
+    "from_node": "N4",
+    "to_node": "N1"
+  },
+  {
+    "segment_id": "SEG-56f084cd5b",
+    "midpoint_lat": 27.644275,
+    "midpoint_lon": 85.1715625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N5",
+    "to_node": "N8"
+  },
+  {
+    "segment_id": "SEG-49541f70e6",
+    "midpoint_lat": 27.6484125,
+    "midpoint_lon": 85.1492,
+    "road_name": "Prithvi Highway",
+    "from_node": "N5",
+    "to_node": "N10"
+  },
+  {
+    "segment_id": "SEG-d3a43e751c",
+    "midpoint_lat": 27.675325,
+    "midpoint_lon": 85.2205375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N6",
+    "to_node": "N1"
+  },
+  {
+    "segment_id": "SEG-6312dc96b3",
+    "midpoint_lat": 27.664975,
+    "midpoint_lon": 85.20421250000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N6",
+    "to_node": "N7"
+  },
+  {
+    "segment_id": "SEG-401dc01529",
+    "midpoint_lat": 27.664975,
+    "midpoint_lon": 85.20421250000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N7",
+    "to_node": "N6"
+  },
+  {
+    "segment_id": "SEG-2842e521d0",
+    "midpoint_lat": 27.654624999999996,
+    "midpoint_lon": 85.18788749999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N7",
+    "to_node": "N8"
+  },
+  {
+    "segment_id": "SEG-ec0d0479a2",
+    "midpoint_lat": 27.654624999999996,
+    "midpoint_lon": 85.18788749999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N8",
+    "to_node": "N7"
+  },
+  {
+    "segment_id": "SEG-85f6ef46a9",
+    "midpoint_lat": 27.644275,
+    "midpoint_lon": 85.1715625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N8",
+    "to_node": "N5"
+  },
+  {
+    "segment_id": "SEG-1290b074d6",
+    "midpoint_lat": 27.7042875,
+    "midpoint_lon": 85.06400000000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N9",
+    "to_node": "N12"
+  },
+  {
+    "segment_id": "SEG-a7aacea536",
+    "midpoint_lat": 27.7145375,
+    "midpoint_lon": 85.0304625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N9",
+    "to_node": "N14"
+  },
+  {
+    "segment_id": "SEG-f3bb15235e",
+    "midpoint_lat": 27.6484125,
+    "midpoint_lon": 85.1492,
+    "road_name": "Prithvi Highway",
+    "from_node": "N10",
+    "to_node": "N5"
+  },
+  {
+    "segment_id": "SEG-3699238006",
+    "midpoint_lat": 27.6670375,
+    "midpoint_lon": 85.1208,
+    "road_name": "Prithvi Highway",
+    "from_node": "N10",
+    "to_node": "N11"
+  },
+  {
+    "segment_id": "SEG-51ae732184",
+    "midpoint_lat": 27.6670375,
+    "midpoint_lon": 85.1208,
+    "road_name": "Prithvi Highway",
+    "from_node": "N11",
+    "to_node": "N10"
+  },
+  {
+    "segment_id": "SEG-d36e874b32",
+    "midpoint_lat": 27.6856625,
+    "midpoint_lon": 85.0924,
+    "road_name": "Prithvi Highway",
+    "from_node": "N11",
+    "to_node": "N12"
+  },
+  {
+    "segment_id": "SEG-f700efe886",
+    "midpoint_lat": 27.6856625,
+    "midpoint_lon": 85.0924,
+    "road_name": "Prithvi Highway",
+    "from_node": "N12",
+    "to_node": "N11"
+  },
+  {
+    "segment_id": "SEG-50f0dde2cb",
+    "midpoint_lat": 27.7042875,
+    "midpoint_lon": 85.06400000000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N12",
+    "to_node": "N9"
+  },
+  {
+    "segment_id": "SEG-85d98cf08b",
+    "midpoint_lat": 27.7201625,
+    "midpoint_lon": 84.91443749999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N13",
+    "to_node": "N16"
+  },
+  {
+    "segment_id": "SEG-0d954c39d7",
+    "midpoint_lat": 27.729575,
+    "midpoint_lon": 84.8828,
+    "road_name": "Prithvi Highway",
+    "from_node": "N13",
+    "to_node": "N18"
+  },
+  {
+    "segment_id": "SEG-72575e0daa",
+    "midpoint_lat": 27.7145375,
+    "midpoint_lon": 85.0304625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N14",
+    "to_node": "N9"
+  },
+  {
+    "segment_id": "SEG-048adfcbb8",
+    "midpoint_lat": 27.716412499999997,
+    "midpoint_lon": 84.99178750000002,
+    "road_name": "Prithvi Highway",
+    "from_node": "N14",
+    "to_node": "N15"
+  },
+  {
+    "segment_id": "SEG-cb53ac2876",
+    "midpoint_lat": 27.716412499999997,
+    "midpoint_lon": 84.99178750000002,
+    "road_name": "Prithvi Highway",
+    "from_node": "N15",
+    "to_node": "N14"
+  },
+  {
+    "segment_id": "SEG-95f4646f81",
+    "midpoint_lat": 27.718287500000002,
+    "midpoint_lon": 84.9531125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N15",
+    "to_node": "N16"
+  },
+  {
+    "segment_id": "SEG-750508ff42",
+    "midpoint_lat": 27.718287500000002,
+    "midpoint_lon": 84.9531125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N16",
+    "to_node": "N15"
+  },
+  {
+    "segment_id": "SEG-3a4797baab",
+    "midpoint_lat": 27.7201625,
+    "midpoint_lon": 84.91443749999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N16",
+    "to_node": "N13"
+  },
+  {
+    "segment_id": "SEG-4cac282ef4",
+    "midpoint_lat": 27.780425,
+    "midpoint_lon": 84.809,
+    "road_name": "Prithvi Highway",
+    "from_node": "N17",
+    "to_node": "N20"
+  },
+  {
+    "segment_id": "SEG-4589384737",
+    "midpoint_lat": 27.796462500000004,
+    "midpoint_lon": 84.77732499999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N17",
+    "to_node": "N22"
+  },
+  {
+    "segment_id": "SEG-c2a4f96017",
+    "midpoint_lat": 27.729575,
+    "midpoint_lon": 84.8828,
+    "road_name": "Prithvi Highway",
+    "from_node": "N18",
+    "to_node": "N13"
+  },
+  {
+    "segment_id": "SEG-4a847c7ea3",
+    "midpoint_lat": 27.746525000000002,
+    "midpoint_lon": 84.8582,
+    "road_name": "Prithvi Highway",
+    "from_node": "N18",
+    "to_node": "N19"
+  },
+  {
+    "segment_id": "SEG-0256627efb",
+    "midpoint_lat": 27.746525000000002,
+    "midpoint_lon": 84.8582,
+    "road_name": "Prithvi Highway",
+    "from_node": "N19",
+    "to_node": "N18"
+  },
+  {
+    "segment_id": "SEG-350119c3d8",
+    "midpoint_lat": 27.763475,
+    "midpoint_lon": 84.8336,
+    "road_name": "Prithvi Highway",
+    "from_node": "N19",
+    "to_node": "N20"
+  },
+  {
+    "segment_id": "SEG-ed61d46a08",
+    "midpoint_lat": 27.763475,
+    "midpoint_lon": 84.8336,
+    "road_name": "Prithvi Highway",
+    "from_node": "N20",
+    "to_node": "N19"
+  },
+  {
+    "segment_id": "SEG-32298aa3cd",
+    "midpoint_lat": 27.780425,
+    "midpoint_lon": 84.809,
+    "road_name": "Prithvi Highway",
+    "from_node": "N20",
+    "to_node": "N17"
+  },
+  {
+    "segment_id": "SEG-db246b378c",
+    "midpoint_lat": 27.841837499999997,
+    "midpoint_lon": 84.66107500000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N21",
+    "to_node": "N24"
+  },
+  {
+    "segment_id": "SEG-58fea8172d",
+    "midpoint_lat": 27.849024999999997,
+    "midpoint_lon": 84.6362125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N21",
+    "to_node": "N26"
+  },
+  {
+    "segment_id": "SEG-bbe414e8a5",
+    "midpoint_lat": 27.796462500000004,
+    "midpoint_lon": 84.77732499999999,
+    "road_name": "Prithvi Highway",
+    "from_node": "N22",
+    "to_node": "N17"
+  },
+  {
+    "segment_id": "SEG-9495a7961c",
+    "midpoint_lat": 27.8115875,
+    "midpoint_lon": 84.738575,
+    "road_name": "Prithvi Highway",
+    "from_node": "N22",
+    "to_node": "N23"
+  },
+  {
+    "segment_id": "SEG-70fd1fa3cb",
+    "midpoint_lat": 27.8115875,
+    "midpoint_lon": 84.738575,
+    "road_name": "Prithvi Highway",
+    "from_node": "N23",
+    "to_node": "N22"
+  },
+  {
+    "segment_id": "SEG-7c76396306",
+    "midpoint_lat": 27.8267125,
+    "midpoint_lon": 84.699825,
+    "road_name": "Prithvi Highway",
+    "from_node": "N23",
+    "to_node": "N24"
+  },
+  {
+    "segment_id": "SEG-363493fcc1",
+    "midpoint_lat": 27.8267125,
+    "midpoint_lon": 84.699825,
+    "road_name": "Prithvi Highway",
+    "from_node": "N24",
+    "to_node": "N23"
+  },
+  {
+    "segment_id": "SEG-dd1a507787",
+    "midpoint_lat": 27.841837499999997,
+    "midpoint_lon": 84.66107500000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N24",
+    "to_node": "N21"
+  },
+  {
+    "segment_id": "SEG-5de97e9598",
+    "midpoint_lat": 27.846775,
+    "midpoint_lon": 84.60328750000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N25",
+    "to_node": "N28"
+  },
+  {
+    "segment_id": "SEG-6b331b9e0b",
+    "midpoint_lat": 27.845425,
+    "midpoint_lon": 84.592375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N25",
+    "to_node": "N30"
+  },
+  {
+    "segment_id": "SEG-dd7cddcfcb",
+    "midpoint_lat": 27.849024999999997,
+    "midpoint_lon": 84.6362125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N26",
+    "to_node": "N21"
+  },
+  {
+    "segment_id": "SEG-870cc102c7",
+    "midpoint_lat": 27.848275,
+    "midpoint_lon": 84.6252375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N26",
+    "to_node": "N27"
+  },
+  {
+    "segment_id": "SEG-a92c23e738",
+    "midpoint_lat": 27.848275,
+    "midpoint_lon": 84.6252375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N27",
+    "to_node": "N26"
+  },
+  {
+    "segment_id": "SEG-05e64c192a",
+    "midpoint_lat": 27.847524999999997,
+    "midpoint_lon": 84.61426250000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N27",
+    "to_node": "N28"
+  },
+  {
+    "segment_id": "SEG-6a8ac794d7",
+    "midpoint_lat": 27.847524999999997,
+    "midpoint_lon": 84.61426250000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N28",
+    "to_node": "N27"
+  },
+  {
+    "segment_id": "SEG-2109baf564",
+    "midpoint_lat": 27.846775,
+    "midpoint_lon": 84.60328750000001,
+    "road_name": "Prithvi Highway",
+    "from_node": "N28",
+    "to_node": "N25"
+  },
+  {
+    "segment_id": "SEG-a14569a071",
+    "midpoint_lat": 27.839575,
+    "midpoint_lon": 84.559825,
+    "road_name": "Prithvi Highway",
+    "from_node": "N29",
+    "to_node": "N32"
+  },
+  {
+    "segment_id": "SEG-7aae52b363",
+    "midpoint_lat": 27.81965,
+    "midpoint_lon": 84.5392875,
+    "road_name": "Prithvi Highway",
+    "from_node": "N29",
+    "to_node": "N34"
+  },
+  {
+    "segment_id": "SEG-20f12c2303",
+    "midpoint_lat": 27.845425,
+    "midpoint_lon": 84.592375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N30",
+    "to_node": "N25"
+  },
+  {
+    "segment_id": "SEG-6836f0b39a",
+    "midpoint_lat": 27.843474999999998,
+    "midpoint_lon": 84.581525,
+    "road_name": "Prithvi Highway",
+    "from_node": "N30",
+    "to_node": "N31"
+  },
+  {
+    "segment_id": "SEG-957b8dc22d",
+    "midpoint_lat": 27.843474999999998,
+    "midpoint_lon": 84.581525,
+    "road_name": "Prithvi Highway",
+    "from_node": "N31",
+    "to_node": "N30"
+  },
+  {
+    "segment_id": "SEG-fc19430664",
+    "midpoint_lat": 27.841525,
+    "midpoint_lon": 84.570675,
+    "road_name": "Prithvi Highway",
+    "from_node": "N31",
+    "to_node": "N32"
+  },
+  {
+    "segment_id": "SEG-d8e8f46f11",
+    "midpoint_lat": 27.841525,
+    "midpoint_lon": 84.570675,
+    "road_name": "Prithvi Highway",
+    "from_node": "N32",
+    "to_node": "N31"
+  },
+  {
+    "segment_id": "SEG-b17a52d288",
+    "midpoint_lat": 27.839575,
+    "midpoint_lon": 84.559825,
+    "road_name": "Prithvi Highway",
+    "from_node": "N32",
+    "to_node": "N29"
+  },
+  {
+    "segment_id": "SEG-9603f51ca7",
+    "midpoint_lat": 27.70595,
+    "midpoint_lon": 84.4486125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N33",
+    "to_node": "N36"
+  },
+  {
+    "segment_id": "SEG-3ad84faf5d",
+    "midpoint_lat": 27.6795,
+    "midpoint_lon": 84.4235625,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N33",
+    "to_node": "N38"
+  },
+  {
+    "segment_id": "SEG-9f11b2cc1c",
+    "midpoint_lat": 27.81965,
+    "midpoint_lon": 84.5392875,
+    "road_name": "Prithvi Highway",
+    "from_node": "N34",
+    "to_node": "N29"
+  },
+  {
+    "segment_id": "SEG-3ce21c07ce",
+    "midpoint_lat": 27.78175,
+    "midpoint_lon": 84.5090625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N34",
+    "to_node": "N35"
+  },
+  {
+    "segment_id": "SEG-53f07b81e1",
+    "midpoint_lat": 27.78175,
+    "midpoint_lon": 84.5090625,
+    "road_name": "Prithvi Highway",
+    "from_node": "N35",
+    "to_node": "N34"
+  },
+  {
+    "segment_id": "SEG-b17253493e",
+    "midpoint_lat": 27.743850000000002,
+    "midpoint_lon": 84.4788375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N35",
+    "to_node": "N36"
+  },
+  {
+    "segment_id": "SEG-443f84abfc",
+    "midpoint_lat": 27.743850000000002,
+    "midpoint_lon": 84.4788375,
+    "road_name": "Prithvi Highway",
+    "from_node": "N36",
+    "to_node": "N35"
+  },
+  {
+    "segment_id": "SEG-3d2b7a52f7",
+    "midpoint_lat": 27.70595,
+    "midpoint_lon": 84.4486125,
+    "road_name": "Prithvi Highway",
+    "from_node": "N36",
+    "to_node": "N33"
+  },
+  {
+    "segment_id": "SEG-aa6059c979",
+    "midpoint_lat": 27.6345,
+    "midpoint_lon": 84.36393749999999,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N37",
+    "to_node": "N40"
+  },
+  {
+    "segment_id": "SEG-7412210020",
+    "midpoint_lat": 27.6329,
+    "midpoint_lon": 84.34933749999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N37",
+    "to_node": "N42"
+  },
+  {
+    "segment_id": "SEG-48906fa272",
+    "midpoint_lat": 27.6795,
+    "midpoint_lon": 84.4235625,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N38",
+    "to_node": "N33"
+  },
+  {
+    "segment_id": "SEG-4988da25ad",
+    "midpoint_lat": 27.6645,
+    "midpoint_lon": 84.40368749999999,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N38",
+    "to_node": "N39"
+  },
+  {
+    "segment_id": "SEG-39a0c94dcc",
+    "midpoint_lat": 27.6645,
+    "midpoint_lon": 84.40368749999999,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N39",
+    "to_node": "N38"
+  },
+  {
+    "segment_id": "SEG-f5f13dc425",
+    "midpoint_lat": 27.6495,
+    "midpoint_lon": 84.3838125,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N39",
+    "to_node": "N40"
+  },
+  {
+    "segment_id": "SEG-b98d3c75ce",
+    "midpoint_lat": 27.6495,
+    "midpoint_lon": 84.3838125,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N40",
+    "to_node": "N39"
+  },
+  {
+    "segment_id": "SEG-ef0592de4f",
+    "midpoint_lat": 27.6345,
+    "midpoint_lon": 84.36393749999999,
+    "road_name": "Prithvi Highway/Mahendra Highway",
+    "from_node": "N40",
+    "to_node": "N37"
+  },
+  {
+    "segment_id": "SEG-748dade155",
+    "midpoint_lat": 27.6683,
+    "midpoint_lon": 84.32136249999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N41",
+    "to_node": "N44"
+  },
+  {
+    "segment_id": "SEG-63ac0aba3a",
+    "midpoint_lat": 27.6749625,
+    "midpoint_lon": 84.30596249999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N41",
+    "to_node": "N46"
+  },
+  {
+    "segment_id": "SEG-a409e3af57",
+    "midpoint_lat": 27.6329,
+    "midpoint_lon": 84.34933749999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N42",
+    "to_node": "N37"
+  },
+  {
+    "segment_id": "SEG-be57b7468f",
+    "midpoint_lat": 27.6447,
+    "midpoint_lon": 84.3400125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N42",
+    "to_node": "N43"
+  },
+  {
+    "segment_id": "SEG-71ea6e04da",
+    "midpoint_lat": 27.6447,
+    "midpoint_lon": 84.3400125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N43",
+    "to_node": "N42"
+  },
+  {
+    "segment_id": "SEG-e01a70c7d8",
+    "midpoint_lat": 27.656499999999998,
+    "midpoint_lon": 84.33068750000001,
+    "road_name": "Mahendra Highway",
+    "from_node": "N43",
+    "to_node": "N44"
+  },
+  {
+    "segment_id": "SEG-6e77a89620",
+    "midpoint_lat": 27.656499999999998,
+    "midpoint_lon": 84.33068750000001,
+    "road_name": "Mahendra Highway",
+    "from_node": "N44",
+    "to_node": "N43"
+  },
+  {
+    "segment_id": "SEG-9e177e4a6b",
+    "midpoint_lat": 27.6683,
+    "midpoint_lon": 84.32136249999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N44",
+    "to_node": "N41"
+  },
+  {
+    "segment_id": "SEG-06caa99324",
+    "midpoint_lat": 27.6795375,
+    "midpoint_lon": 84.24153749999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N45",
+    "to_node": "N48"
+  },
+  {
+    "segment_id": "SEG-fa1525af63",
+    "midpoint_lat": 27.67655,
+    "midpoint_lon": 84.214,
+    "road_name": "Mahendra Highway",
+    "from_node": "N45",
+    "to_node": "N50"
+  },
+  {
+    "segment_id": "SEG-d2473c39fd",
+    "midpoint_lat": 27.6749625,
+    "midpoint_lon": 84.30596249999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N46",
+    "to_node": "N41"
+  },
+  {
+    "segment_id": "SEG-a886b93e1a",
+    "midpoint_lat": 27.6764875,
+    "midpoint_lon": 84.28448750000001,
+    "road_name": "Mahendra Highway",
+    "from_node": "N46",
+    "to_node": "N47"
+  },
+  {
+    "segment_id": "SEG-499df12d00",
+    "midpoint_lat": 27.6764875,
+    "midpoint_lon": 84.28448750000001,
+    "road_name": "Mahendra Highway",
+    "from_node": "N47",
+    "to_node": "N46"
+  },
+  {
+    "segment_id": "SEG-bca88b56c8",
+    "midpoint_lat": 27.6780125,
+    "midpoint_lon": 84.2630125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N47",
+    "to_node": "N48"
+  },
+  {
+    "segment_id": "SEG-b7a905b9a5",
+    "midpoint_lat": 27.6780125,
+    "midpoint_lon": 84.2630125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N48",
+    "to_node": "N47"
+  },
+  {
+    "segment_id": "SEG-8e25f13cca",
+    "midpoint_lat": 27.6795375,
+    "midpoint_lon": 84.24153749999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N48",
+    "to_node": "N45"
+  },
+  {
+    "segment_id": "SEG-1474f7417b",
+    "midpoint_lat": 27.65405,
+    "midpoint_lon": 84.1132,
+    "road_name": "Mahendra Highway",
+    "from_node": "N49",
+    "to_node": "N52"
+  },
+  {
+    "segment_id": "SEG-3066495c60",
+    "midpoint_lat": 27.649137500000002,
+    "midpoint_lon": 84.08185,
+    "road_name": "Mahendra Highway",
+    "from_node": "N49",
+    "to_node": "N54"
+  },
+  {
+    "segment_id": "SEG-a45960068c",
+    "midpoint_lat": 27.67655,
+    "midpoint_lon": 84.214,
+    "road_name": "Mahendra Highway",
+    "from_node": "N50",
+    "to_node": "N45"
+  },
+  {
+    "segment_id": "SEG-d3bb2ad634",
+    "midpoint_lat": 27.66905,
+    "midpoint_lon": 84.1804,
+    "road_name": "Mahendra Highway",
+    "from_node": "N50",
+    "to_node": "N51"
+  },
+  {
+    "segment_id": "SEG-4bfe6aaab8",
+    "midpoint_lat": 27.66905,
+    "midpoint_lon": 84.1804,
+    "road_name": "Mahendra Highway",
+    "from_node": "N51",
+    "to_node": "N50"
+  },
+  {
+    "segment_id": "SEG-6a03dad209",
+    "midpoint_lat": 27.661550000000002,
+    "midpoint_lon": 84.1468,
+    "road_name": "Mahendra Highway",
+    "from_node": "N51",
+    "to_node": "N52"
+  },
+  {
+    "segment_id": "SEG-c46ae20e00",
+    "midpoint_lat": 27.661550000000002,
+    "midpoint_lon": 84.1468,
+    "road_name": "Mahendra Highway",
+    "from_node": "N52",
+    "to_node": "N51"
+  },
+  {
+    "segment_id": "SEG-94fae60afb",
+    "midpoint_lat": 27.65405,
+    "midpoint_lon": 84.1132,
+    "road_name": "Mahendra Highway",
+    "from_node": "N52",
+    "to_node": "N49"
+  },
+  {
+    "segment_id": "SEG-0f818ba6fd",
+    "midpoint_lat": 27.642162499999998,
+    "midpoint_lon": 83.99455,
+    "road_name": "Mahendra Highway",
+    "from_node": "N53",
+    "to_node": "N56"
+  },
+  {
+    "segment_id": "SEG-8cd8862547",
+    "midpoint_lat": 27.638824999999997,
+    "midpoint_lon": 83.978375,
+    "road_name": "Mahendra Highway",
+    "from_node": "N53",
+    "to_node": "N58"
+  },
+  {
+    "segment_id": "SEG-cd8e1a4f47",
+    "midpoint_lat": 27.649137500000002,
+    "midpoint_lon": 84.08185,
+    "road_name": "Mahendra Highway",
+    "from_node": "N54",
+    "to_node": "N49"
+  },
+  {
+    "segment_id": "SEG-da73edd77e",
+    "midpoint_lat": 27.646812500000003,
+    "midpoint_lon": 84.05275,
+    "road_name": "Mahendra Highway",
+    "from_node": "N54",
+    "to_node": "N55"
+  },
+  {
+    "segment_id": "SEG-689d02cf61",
+    "midpoint_lat": 27.646812500000003,
+    "midpoint_lon": 84.05275,
+    "road_name": "Mahendra Highway",
+    "from_node": "N55",
+    "to_node": "N54"
+  },
+  {
+    "segment_id": "SEG-e547ccfa5b",
+    "midpoint_lat": 27.644487499999997,
+    "midpoint_lon": 84.02365,
+    "road_name": "Mahendra Highway",
+    "from_node": "N55",
+    "to_node": "N56"
+  },
+  {
+    "segment_id": "SEG-347f94ce13",
+    "midpoint_lat": 27.644487499999997,
+    "midpoint_lon": 84.02365,
+    "road_name": "Mahendra Highway",
+    "from_node": "N56",
+    "to_node": "N55"
+  },
+  {
+    "segment_id": "SEG-1cf166cfb8",
+    "midpoint_lat": 27.642162499999998,
+    "midpoint_lon": 83.99455,
+    "road_name": "Mahendra Highway",
+    "from_node": "N56",
+    "to_node": "N53"
+  },
+  {
+    "segment_id": "SEG-c1ff988573",
+    "midpoint_lat": 27.625774999999997,
+    "midpoint_lon": 83.968625,
+    "road_name": "Mahendra Highway",
+    "from_node": "N57",
+    "to_node": "N60"
+  },
+  {
+    "segment_id": "SEG-6e711e84d2",
+    "midpoint_lat": 27.628774999999997,
+    "midpoint_lon": 83.93424999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N57",
+    "to_node": "N62"
+  },
+  {
+    "segment_id": "SEG-2dbb497436",
+    "midpoint_lat": 27.638824999999997,
+    "midpoint_lon": 83.978375,
+    "road_name": "Mahendra Highway",
+    "from_node": "N58",
+    "to_node": "N53"
+  },
+  {
+    "segment_id": "SEG-879d4d90bb",
+    "midpoint_lat": 27.634475000000002,
+    "midpoint_lon": 83.975125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N58",
+    "to_node": "N59"
+  },
+  {
+    "segment_id": "SEG-9009d14009",
+    "midpoint_lat": 27.634475000000002,
+    "midpoint_lon": 83.975125,
+    "road_name": "Mahendra Highway",
+    "from_node": "N59",
+    "to_node": "N58"
+  },
+  {
+    "segment_id": "SEG-9dedccc238",
+    "midpoint_lat": 27.630125,
+    "midpoint_lon": 83.971875,
+    "road_name": "Mahendra Highway",
+    "from_node": "N59",
+    "to_node": "N60"
+  },
+  {
+    "segment_id": "SEG-96c6a1e33a",
+    "midpoint_lat": 27.630125,
+    "midpoint_lon": 83.971875,
+    "road_name": "Mahendra Highway",
+    "from_node": "N60",
+    "to_node": "N59"
+  },
+  {
+    "segment_id": "SEG-34a03f8abe",
+    "midpoint_lat": 27.625774999999997,
+    "midpoint_lon": 83.968625,
+    "road_name": "Mahendra Highway",
+    "from_node": "N60",
+    "to_node": "N57"
+  },
+  {
+    "segment_id": "SEG-04478d4f31",
+    "midpoint_lat": 27.659824999999998,
+    "midpoint_lon": 83.73775,
+    "road_name": "Mahendra Highway",
+    "from_node": "N61",
+    "to_node": "N64"
+  },
+  {
+    "segment_id": "SEG-c1d76f6a96",
+    "midpoint_lat": 27.669375,
+    "midpoint_lon": 83.67295,
+    "road_name": "Mahendra Highway",
+    "from_node": "N61",
+    "to_node": "N66"
+  },
+  {
+    "segment_id": "SEG-9d3bbd5198",
+    "midpoint_lat": 27.628774999999997,
+    "midpoint_lon": 83.93424999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N62",
+    "to_node": "N57"
+  },
+  {
+    "segment_id": "SEG-b8bd7018c0",
+    "midpoint_lat": 27.639125,
+    "midpoint_lon": 83.86875,
+    "road_name": "Mahendra Highway",
+    "from_node": "N62",
+    "to_node": "N63"
+  },
+  {
+    "segment_id": "SEG-7f066f4592",
+    "midpoint_lat": 27.639125,
+    "midpoint_lon": 83.86875,
+    "road_name": "Mahendra Highway",
+    "from_node": "N63",
+    "to_node": "N62"
+  },
+  {
+    "segment_id": "SEG-9b0e7dd4e1",
+    "midpoint_lat": 27.649475000000002,
+    "midpoint_lon": 83.80324999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N63",
+    "to_node": "N64"
+  },
+  {
+    "segment_id": "SEG-3fb1934ef0",
+    "midpoint_lat": 27.649475000000002,
+    "midpoint_lon": 83.80324999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N64",
+    "to_node": "N63"
+  },
+  {
+    "segment_id": "SEG-48b09dea96",
+    "midpoint_lat": 27.659824999999998,
+    "midpoint_lon": 83.73775,
+    "road_name": "Mahendra Highway",
+    "from_node": "N64",
+    "to_node": "N61"
+  },
+  {
+    "segment_id": "SEG-449cf83809",
+    "midpoint_lat": 27.695625,
+    "midpoint_lon": 83.48065,
+    "road_name": "Mahendra Highway",
+    "from_node": "N65",
+    "to_node": "N68"
+  },
+  {
+    "segment_id": "SEG-62b479ae2e",
+    "midpoint_lat": 27.669375,
+    "midpoint_lon": 83.67295,
+    "road_name": "Mahendra Highway",
+    "from_node": "N66",
+    "to_node": "N61"
+  },
+  {
+    "segment_id": "SEG-e0f840bd84",
+    "midpoint_lat": 27.678124999999998,
+    "midpoint_lon": 83.60884999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N66",
+    "to_node": "N67"
+  },
+  {
+    "segment_id": "SEG-4335315651",
+    "midpoint_lat": 27.678124999999998,
+    "midpoint_lon": 83.60884999999999,
+    "road_name": "Mahendra Highway",
+    "from_node": "N67",
+    "to_node": "N66"
+  },
+  {
+    "segment_id": "SEG-933ac25fa9",
+    "midpoint_lat": 27.686875,
+    "midpoint_lon": 83.54475,
+    "road_name": "Mahendra Highway",
+    "from_node": "N67",
+    "to_node": "N68"
+  },
+  {
+    "segment_id": "SEG-d98bb86a56",
+    "midpoint_lat": 27.686875,
+    "midpoint_lon": 83.54475,
+    "road_name": "Mahendra Highway",
+    "from_node": "N68",
+    "to_node": "N67"
+  },
+  {
+    "segment_id": "SEG-fa35b02ec5",
+    "midpoint_lat": 27.695625,
+    "midpoint_lon": 83.48065,
+    "road_name": "Mahendra Highway",
+    "from_node": "N68",
+    "to_node": "N65"
+  }
+]

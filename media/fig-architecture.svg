@@ -1,0 +1,146 @@
+<svg viewBox="0 0 1400 460" xmlns="http://www.w3.org/2000/svg" style="font-family:'Segoe UI',system-ui,-apple-system,sans-serif">
+  <defs>
+    <marker id="arr-in" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1e3a5f"/></marker>
+    <marker id="arr-out" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#10b981"/></marker>
+    <marker id="arr-up" markerWidth="6" markerHeight="7" refX="3" refY="6" orient="auto"><path d="M0,7 L3,0 L6,7 Z" fill="#3b82f6"/></marker>
+    <marker id="arr-down" markerWidth="6" markerHeight="7" refX="3" refY="1" orient="auto"><path d="M0,0 L3,7 L6,0 Z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="460" fill="#060d1a"/>
+
+  <!-- Header -->
+  <text x="700" y="34" text-anchor="middle" fill="#1e3a5f" font-size="10" letter-spacing="4" font-weight="500">MARGADARSHAN · SYSTEM CONTEXT</text>
+  <text x="700" y="60" text-anchor="middle" fill="#e2e8f0" font-size="19" font-weight="700" letter-spacing="-0.3">Architecture: From Signal Sources to Downstream Partners</text>
+  <line x1="50" y1="76" x2="1350" y2="76" stroke="#0f1f38" stroke-width="1"/>
+
+  <!-- ══════════════ EXTERNAL SERVICES (top center) ══════════════ -->
+  <!-- Ollama Cloud -->
+  <rect x="440" y="86" width="220" height="52" rx="7" fill="#0f0a20" stroke="#4c1d95" stroke-width="1"/>
+  <text x="550" y="108" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="600">✦ Ollama Cloud API</text>
+  <text x="550" y="126" text-anchor="middle" fill="#6b7280" font-size="9.5">gemma4:31b · remote inference</text>
+
+  <!-- Google Maps Platform -->
+  <rect x="740" y="86" width="220" height="52" rx="7" fill="#0c1f38" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="850" y="108" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600">Google Maps Platform</text>
+  <text x="850" y="126" text-anchor="middle" fill="#6b7280" font-size="9.5">Directions API · Geocoding API</text>
+
+  <!-- Vertical arrows: center ↕ services -->
+  <line x1="550" y1="150" x2="550" y2="170" stroke="#4c1d95" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-down)"/>
+  <line x1="550" y1="138" x2="550" y2="150" stroke="#4c1d95" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="850" y1="138" x2="850" y2="150" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="850" y1="150" x2="850" y2="170" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-down)"/>
+
+  <!-- ══════════════ CENTER: MARGADARSHAN PLATFORM ══════════════ -->
+  <rect x="430" y="170" width="540" height="230" rx="12" fill="#0a0f1e" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="430" y="170" width="540" height="6" rx="3" fill="#1e3a5f"/>
+  <!-- Platform label -->
+  <text x="700" y="196" text-anchor="middle" fill="#64748b" font-size="9" letter-spacing="3">MARGADARSHAN INTELLIGENCE PLATFORM</text>
+  <text x="700" y="218" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="700">FastAPI · Uvicorn · Port 8080</text>
+
+  <!-- Internal component pills -->
+  <rect x="450" y="230" width="148" height="28" rx="5" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="524" y="248" text-anchor="middle" fill="#94a3b8" font-size="9.5">Content Filter</text>
+
+  <rect x="607" y="230" width="148" height="28" rx="5" fill="#110a2b" stroke="#4c1d95" stroke-width="1"/>
+  <text x="681" y="248" text-anchor="middle" fill="#a78bfa" font-size="9.5">3-Stage Gemma Pipeline</text>
+
+  <rect x="764" y="230" width="148" height="28" rx="5" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="838" y="248" text-anchor="middle" fill="#94a3b8" font-size="9.5">Mapper + State</text>
+
+  <!-- Second row of pills -->
+  <rect x="450" y="268" width="148" height="28" rx="5" fill="#0c0a1a" stroke="#4c1d95" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="524" y="286" text-anchor="middle" fill="#8b5cf6" font-size="9.5">G_use_improveFilter</text>
+
+  <rect x="607" y="268" width="148" height="28" rx="5" fill="#0a1f15" stroke="#065f46" stroke-width="1"/>
+  <text x="681" y="286" text-anchor="middle" fill="#34d399" font-size="9.5">Public API Router</text>
+
+  <rect x="764" y="268" width="148" height="28" rx="5" fill="#0c0a1a" stroke="#4c1d95" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="838" y="286" text-anchor="middle" fill="#8b5cf6" font-size="9.5">G_use_reverify</text>
+
+  <!-- Data store pills -->
+  <rect x="450" y="310" width="232" height="26" rx="5" fill="#060e1c" stroke="#0f1f38" stroke-width="1"/>
+  <text x="566" y="327" text-anchor="middle" fill="#475569" font-size="9.5">active_events.json · events_log.jsonl</text>
+
+  <rect x="690" y="310" width="222" height="26" rx="5" fill="#060e1c" stroke="#0f1f38" stroke-width="1"/>
+  <text x="801" y="327" text-anchor="middle" fill="#475569" font-size="9.5">graph.json · 136 OSM segments</text>
+
+  <!-- Served at line -->
+  <line x1="450" y1="348" x2="950" y2="348" stroke="#0f1f38" stroke-width="1"/>
+  <text x="700" y="363" text-anchor="middle" fill="#1e3a5f" font-size="9" letter-spacing="2">SINGLE ORIGIN · http://0.0.0.0:8080</text>
+  <text x="700" y="381" text-anchor="middle" fill="#374151" font-size="9.5">Leaflet SPA + REST API served from same FastAPI process · zero CORS</text>
+
+  <!-- ══════════════ LEFT: DATA SOURCES ══════════════ -->
+  <!-- Source 1: Facebook -->
+  <rect x="50" y="148" width="188" height="46" rx="7" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="144" y="169" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">Facebook Pages</text>
+  <text x="144" y="185" text-anchor="middle" fill="#4b5563" font-size="9.5">RONB · Kantipur Traffic</text>
+
+  <!-- Source 2: Police -->
+  <rect x="50" y="206" width="188" height="46" rx="7" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="144" y="227" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">Nepal Police Notices</text>
+  <text x="144" y="243" text-anchor="middle" fill="#4b5563" font-size="9.5">nepalpolice.gov.np</text>
+
+  <!-- Source 3: DoR -->
+  <rect x="50" y="264" width="188" height="46" rx="7" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="144" y="285" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">Dept. of Roads</text>
+  <text x="144" y="301" text-anchor="middle" fill="#4b5563" font-size="9.5">dor.gov.np · bulletins</text>
+
+  <!-- Source 4: SMS -->
+  <rect x="50" y="322" width="188" height="46" rx="7" fill="#0d1829" stroke="#1e2d44" stroke-width="1"/>
+  <text x="144" y="343" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">SMS / Direct Feed</text>
+  <text x="144" y="359" text-anchor="middle" fill="#4b5563" font-size="9.5">POST /api/simulate</text>
+
+  <!-- Source label -->
+  <text x="144" y="130" text-anchor="middle" fill="#334155" font-size="9" letter-spacing="2.5">DATA SOURCES</text>
+
+  <!-- Arrows: sources → center -->
+  <line x1="238" y1="171" x2="428" y2="218" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-in)"/>
+  <line x1="238" y1="229" x2="428" y2="252" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-in)"/>
+  <line x1="238" y1="287" x2="428" y2="275" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-in)"/>
+  <line x1="238" y1="345" x2="428" y2="305" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-in)"/>
+
+  <!-- ══════════════ RIGHT: CONSUMERS ══════════════ -->
+  <!-- Consumer label -->
+  <text x="1256" y="130" text-anchor="middle" fill="#334155" font-size="9" letter-spacing="2.5">CONSUMERS</text>
+
+  <!-- Consumer 1: Ops Dashboard -->
+  <rect x="1162" y="148" width="188" height="90" rx="7" fill="#0a1f15" stroke="#065f46" stroke-width="1"/>
+  <text x="1256" y="176" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">Ops Dashboard</text>
+  <text x="1256" y="195" text-anchor="middle" fill="#4b5563" font-size="9.5">Leaflet dark map · Gantt</text>
+  <text x="1256" y="212" text-anchor="middle" fill="#4b5563" font-size="9.5">timeline · event feed</text>
+  <text x="1256" y="229" text-anchor="middle" fill="#374151" font-size="9">Browser · GET /</text>
+
+  <!-- Consumer 2: Partners -->
+  <rect x="1162" y="252" width="188" height="90" rx="7" fill="#0a1f15" stroke="#065f46" stroke-width="1"/>
+  <text x="1256" y="280" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">Routing Partners</text>
+  <text x="1256" y="299" text-anchor="middle" fill="#4b5563" font-size="9.5">Google Maps · Pathao</text>
+  <text x="1256" y="316" text-anchor="middle" fill="#4b5563" font-size="9.5">Waze · NAXA · BIPAD</text>
+  <text x="1256" y="333" text-anchor="middle" fill="#374151" font-size="9">GTFS-RT / WGS84 JSON</text>
+
+  <!-- Arrows: center → consumers -->
+  <line x1="970" y1="252" x2="1160" y2="215" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-out)"/>
+  <line x1="970" y1="310" x2="1160" y2="300" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-out)"/>
+
+  <!-- ══════════════ BOTTOM LEGEND ══════════════ -->
+  <line x1="50" y1="415" x2="1350" y2="415" stroke="#0f1f38" stroke-width="1"/>
+
+  <!-- Legend items -->
+  <line x1="200" y1="437" x2="240" y2="437" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-in)"/>
+  <text x="248" y="441" fill="#4b5563" font-size="9.5">Data flows in</text>
+
+  <line x1="380" y1="437" x2="420" y2="437" stroke="#10b981" stroke-width="1.5" marker-end="url(#arr-out)"/>
+  <text x="428" y="441" fill="#4b5563" font-size="9.5">API / UI out</text>
+
+  <line x1="560" y1="432" x2="600" y2="432" stroke="#4c1d95" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="608" y="436" fill="#4b5563" font-size="9.5">Gemma inference</text>
+  <text x="608" y="449" fill="#374151" font-size="9">(remote · HTTPS)</text>
+
+  <line x1="760" y1="432" x2="800" y2="432" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="808" y="436" fill="#4b5563" font-size="9.5">Google Maps</text>
+  <text x="808" y="449" fill="#374151" font-size="9">(remote · HTTPS)</text>
+
+  <rect x="990" y="426" width="10" height="10" rx="2" fill="#0c0a1a" stroke="#4c1d95" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="1008" y="437" fill="#4b5563" font-size="9.5">Background AI loops</text>
+  <text x="1008" y="450" fill="#374151" font-size="9">(30-min async tasks)</text>
+</svg>

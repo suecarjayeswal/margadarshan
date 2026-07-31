@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Margadarshan — Nepal Road Intelligence System</title>
+  <style>
+    /* ============================================================
+       CSS VARIABLES — mirroring dashboard palette
+    ============================================================ */
+    :root {
+      --bg-dark:    #0a0f14;
+      --bg-panel:   #12161a;
+      --bg-card:    #1a2026;
+      --bg-hover:   #232a32;
+      --border:     #2a3340;
+      --text-main:  #f0f4f8;
+      --text-muted: #6b7a8d;
+      --text-sub:   #94a3b8;
+      --blue:       #3b82f6;
+      --blue-light: #60a5fa;
+      --green:      #10b981;
+      --purple:     #8b5cf6;
+      --red:        #ef4444;
+      --amber:      #f59e0b;
+      --cyan:       #06b6d4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+
+    /* ============================================================
+       TOP NAV — fixed
+    ============================================================ */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 52px;
+      background: rgba(10, 15, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1000;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main);
+    }
+
+    .nav-badge {
+      width: 26px; height: 26px;
+      background: var(--blue);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff;
+    }
+
+    .nav-title {
+      font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    }
+
+    .nav-subtitle {
+      font-size: 10px; color: var(--text-muted); letter-spacing: 0.04em;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+
+    .gemma-pill {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--purple);
+      border: 1px solid var(--purple);
+      padding: 4px 10px; border-radius: 20px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .btn-dash {
+      padding: 7px 20px;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: 6px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .1s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .btn-dash:hover { background: #2563eb; transform: translateY(-1px); }
+
+    /* ============================================================
+       COMMONS
+    ============================================================ */
+    .section { padding: 100px 0 80px; }
+    .section-sm { padding: 80px 0 60px; }
+
+    .container {
+      max-width: 1140px; margin: 0 auto; padding: 0 36px; width: 100%;
+    }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+      color: var(--blue); text-transform: uppercase;
+      font-family: ui-monospace, monospace; margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: ''; display: block; width: 36px; height: 1px;
+      background: var(--blue);
+    }
+
+    h1.hero-h {
+      font-size: clamp(52px, 9vw, 108px);
+      font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+      color: transparent;
+      background: linear-gradient(140deg, #f0f4f8 0%, #93c5fd 45%, #c4b5fd 100%);
+      -webkit-background-clip: text; background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    h2.s-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .s-body {
+      font-size: 17px; color: var(--text-sub);
+      line-height: 1.65; max-width: 660px;
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      overflow: hidden; padding-top: 52px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 55% at 15% 50%, rgba(59,130,246,.09) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 60% at 85% 30%, rgba(139,92,246,.07) 0%, transparent 60%),
+        var(--bg-dark);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-mountains {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 320px;
+      opacity: 0.11; pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 960px; margin: 0 auto; padding: 0 36px; width: 100%;
+    }
+
+    .hero-kicker {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+      color: var(--blue); text-transform: uppercase;
+      font-family: ui-monospace, monospace;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
+    }
+    .hero-kicker::before { content: ''; width: 36px; height: 1px; background: var(--blue); }
+
+    .hero-roman {
+      font-size: clamp(13px, 1.6vw, 17px);
+      font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--text-muted); font-family: ui-monospace, monospace;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: clamp(17px, 2.2vw, 22px); color: var(--text-sub);
+      line-height: 1.55; max-width: 640px; margin-bottom: 40px;
+    }
+
+    .hero-desc strong { color: var(--text-main); }
+
+    /* Bulletin terminal */
+    .bulletin-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 16px 20px;
+      font-family: ui-monospace, monospace; font-size: 12px;
+      max-width: 640px; margin-bottom: 42px;
+      position: relative;
+    }
+
+    .bulletin-box::before {
+      content: '▶ NEPAL POLICE ROAD BULLETIN · 07:00 NPT · 2026-07-31';
+      display: block; font-size: 9px; letter-spacing: 0.1em;
+      color: var(--text-muted); padding-bottom: 10px;
+      border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+
+    .bulletin-line { color: var(--text-muted); line-height: 2; }
+    .bulletin-road { color: var(--red); font-weight: 700; }
+    .bulletin-ne { color: #c9d1d9; }
+    .blink-cur {
+      display: inline-block; width: 7px; height: 13px;
+      background: var(--blue); vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hero stats */
+    .hero-stats { display: flex; gap: 48px; margin-bottom: 40px; flex-wrap: wrap; }
+
+    .h-stat { display: flex; flex-direction: column; gap: 5px; }
+    .h-stat-num {
+      font-size: 40px; font-weight: 900;
+      font-family: ui-monospace, monospace; line-height: 1;
+    }
+    .h-stat-num.red  { color: var(--red);  }
+    .h-stat-num.blue { color: var(--blue); }
+    .h-stat-num.grn  { color: var(--green); }
+    .h-stat-lbl {
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Hero CTAs */
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 13px 30px;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: 7px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .1s;
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+
+    .btn-ghost {
+      padding: 13px 30px;
+      background: transparent; color: var(--text-sub);
+      border: 1px solid var(--border); border-radius: 7px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--text-main); }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 2; opacity: .45;
+    }
+    .scroll-cue-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, transparent, var(--text-muted));
+      animation: scll 2s ease-in-out infinite;
+    }
+    @keyframes scll {
+      0%, 100% { opacity: .4; transform: scaleY(1); }
+      50%       { opacity: 1;  transform: scaleY(.6); }
+    }
+    .scroll-cue-label { font-size: 9px; letter-spacing: .15em; color: var(--text-muted); }
+
+    /* ============================================================
+       PROBLEM SECTION
+    ============================================================ */
+    .problem-section {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .problem-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: start; margin-top: 44px;
+    }
+
+    /* Police bulletin mockup */
+    .doc-mockup {
+      background: #0d1117;
+      border: 1px solid #2a3340;
+      border-radius: 10px; overflow: hidden;
+      font-family: ui-monospace, monospace; font-size: 11px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .doc-chrome {
+      background: #161b22; border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .doc-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .doc-dot.r { background: #ff5f56; }
+    .doc-dot.y { background: #ffbd2e; }
+    .doc-dot.g { background: #27c93f; }
+    .doc-chrome-title {
+      margin-left: 8px; font-size: 10px; color: var(--text-muted);
+      letter-spacing: .06em;
+    }
+
+    .doc-body { padding: 20px 22px; }
+
+    .doc-header-block {
+      text-align: center; border-bottom: 2px solid var(--border);
+      padding-bottom: 16px; margin-bottom: 16px; color: #c9d1d9;
+      font-size: 13px; font-weight: 700;
+    }
+    .doc-stamp {
+      display: inline-block; border: 1px solid #c9d1d9;
+      padding: 2px 8px; font-size: 10px; margin-top: 4px;
+      opacity: .6; letter-spacing: .1em;
+    }
+
+    .doc-line {
+      display: flex; gap: 8px;
+      padding: 7px 0; border-bottom: 1px solid rgba(42,51,64,.5);
+      color: var(--text-muted); line-height: 1.5;
+    }
+
+    .doc-num { color: #6b7a8d; min-width: 18px; }
+    .doc-road { color: var(--red); font-weight: 700; }
+    .doc-ne { color: #c9d1d9; }
+    .doc-status { color: var(--amber); }
+
+    .doc-footer {
+      padding: 10px 22px; border-top: 1px solid var(--border);
+      font-size: 9px; color: var(--text-muted); letter-spacing: .06em;
+      display: flex; justify-content: space-between;
+    }
+
+    /* Problem right side */
+    .problem-points { list-style: none; margin-top: 4px; }
+
+    .problem-point {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+    }
+    .problem-point:last-child { border-bottom: none; }
+
+    .pp-icon {
+      width: 38px; height: 38px; min-width: 38px;
+      border-radius: 8px; background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .pp-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .pp-body  { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    .impact-strip {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+
+    .i-cell { background: var(--bg-card); padding: 20px; text-align: center; }
+    .i-num {
+      display: block; font-size: 30px; font-weight: 900;
+      font-family: ui-monospace, monospace;
+      color: var(--red); margin-bottom: 5px;
+    }
+    .i-lbl { font-size: 10px; color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ============================================================
+       ARCHITECTURE — ANIMATED C4 PIPELINE
+    ============================================================ */
+    .arch-section { background: var(--bg-dark); }
+
+    .arch-svg-wrap {
+      margin-top: 48px; width: 100%;
+      overflow-x: auto; padding-bottom: 8px;
+    }
+
+    /* SVG element styles */
+    .n-src   { fill: rgba(59,130,246,.08); stroke: var(--blue);   stroke-width: 1.5; }
+    .n-guard { fill: rgba(239,68,68,.08);  stroke: var(--red);    stroke-width: 1.5; }
+    .n-gemma { fill: rgba(139,92,246,.12); stroke: var(--purple); stroke-width: 2; }
+    .n-maps  { fill: rgba(16,185,129,.08); stroke: var(--green);  stroke-width: 1.5; }
+    .n-store { fill: rgba(245,158,11,.08); stroke: var(--amber);  stroke-width: 1.5; }
+    .n-route { fill: rgba(6,182,212,.08);  stroke: var(--cyan);   stroke-width: 1.5; }
+    .n-dash  { fill: rgba(59,130,246,.14); stroke: var(--blue);   stroke-width: 2; }
+
+    .arc-path  { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    .arc-arrow { fill: none; stroke: var(--border); stroke-width: 1.5; }
+
+    .pt  { fill: var(--text-main); font-family: -apple-system,"Segoe UI",sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .ps  { fill: var(--text-muted); font-family: ui-monospace,monospace; font-size: 9px; text-anchor: middle; }
+    .pe  { font-size: 15px; }
+
+    /* Data packets */
+    .pk-blue   { fill: var(--blue);   filter: drop-shadow(0 0 5px rgba(59,130,246,.9)); }
+    .pk-red    { fill: var(--red);    filter: drop-shadow(0 0 5px rgba(239,68,68,.9)); }
+    .pk-purple { fill: var(--purple); filter: drop-shadow(0 0 6px rgba(139,92,246,.95)); }
+    .pk-green  { fill: var(--green);  filter: drop-shadow(0 0 5px rgba(16,185,129,.9)); }
+    .pk-amber  { fill: var(--amber);  filter: drop-shadow(0 0 5px rgba(245,158,11,.9)); }
+    .pk-cyan   { fill: var(--cyan);   filter: drop-shadow(0 0 5px rgba(6,182,212,.9)); }
+
+    @keyframes gemma-pulse {
+      0%, 100% { stroke-opacity: .7; filter: drop-shadow(0 0 6px rgba(139,92,246,.5)); }
+      50%       { stroke-opacity: 1;  filter: drop-shadow(0 0 22px rgba(139,92,246,1)); }
+    }
+    .gemma-glow { animation: gemma-pulse 2.2s ease-in-out infinite; }
+
+    @keyframes dash-pulse {
+      0%, 100% { stroke-opacity: .6; }
+      50%       { stroke-opacity: 1; filter: drop-shadow(0 0 12px rgba(59,130,246,.8)); }
+    }
+    .dash-glow { animation: dash-pulse 3s ease-in-out infinite; animation-delay: .5s; }
+
+    /* Stage cards grid */
+    .stage-cards {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      gap: 12px; margin-top: 36px;
+    }
+
+    .sc {
+      background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px 13px;
+      transition: border-color .25s, background .25s;
+    }
+    .sc:hover { border-color: var(--blue); background: var(--bg-hover); }
+    .sc-icon  { font-size: 20px; margin-bottom: 9px; }
+    .sc-title { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+    .sc-tech  {
+      font-size: 10px; color: var(--blue);
+      font-family: ui-monospace, monospace; margin-bottom: 6px;
+    }
+    .sc-body  { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Color variants for stage card top borders */
+    .sc.guard { border-top: 2px solid var(--red);    }
+    .sc.gemma { border-top: 2px solid var(--purple); }
+    .sc.maps  { border-top: 2px solid var(--green);  }
+    .sc.store { border-top: 2px solid var(--amber);  }
+    .sc.route { border-top: 2px solid var(--cyan);   }
+    .sc.src   { border-top: 2px solid var(--blue);   }
+
+    /* ============================================================
+       TECH STACK SECTION
+    ============================================================ */
+    .tech-section {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 44px;
+    }
+
+    .tc {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s;
+    }
+    .tc::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    }
+    .tc.gemma::after  { background: var(--purple); }
+    .tc.maps::after   { background: var(--green); }
+    .tc.api::after    { background: var(--blue); }
+
+    .tc:hover { border-color: #3a4555; }
+
+    .tc-logo  { font-size: 34px; margin-bottom: 16px; }
+    .tc-name  { font-size: 18px; font-weight: 800; margin-bottom: 5px; }
+    .tc-sub   {
+      font-size: 10px; font-family: ui-monospace, monospace;
+      color: var(--text-muted); letter-spacing: .08em; margin-bottom: 14px;
+    }
+    .tc-body  { font-size: 13px; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px; }
+    .tc-specs { display: flex; flex-direction: column; gap: 9px; }
+
+    .spec-row {
+      display: flex; justify-content: space-between;
+      font-size: 11px; padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-lbl { color: var(--text-muted); }
+    .spec-val { font-family: ui-monospace, monospace; font-weight: 700; }
+    .spec-val.grn { color: var(--green);  }
+    .spec-val.pur { color: var(--purple); }
+    .spec-val.blu { color: var(--blue);   }
+
+    /* Before / After comparison */
+    .compare {
+      margin-top: 48px;
+      display: grid; grid-template-columns: 1fr 44px 1fr;
+      gap: 0; align-items: center;
+    }
+
+    .cmp-panel {
+      background: #0d1117; border: 1px solid var(--border);
+      border-radius: 8px 0 0 8px;
+      padding: 20px;
+      font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.8;
+    }
+    .cmp-panel.after { border-radius: 0 8px 8px 0; border-left: none; }
+
+    .cmp-lbl {
+      font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+      font-weight: 700; margin-bottom: 12px;
+    }
+    .cmp-lbl.bef { color: var(--red); }
+    .cmp-lbl.aft { color: var(--green); }
+
+    .cmp-arrow {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-hover); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 22px; color: var(--purple);
+      height: 100%;
+    }
+
+    .jk { color: #79b8ff; }
+    .jv { color: #9ecbff; }
+    .jn { color: #f97316; }
+    .jb { color: var(--red); }
+    .jg { color: var(--green); }
+    .nt { color: var(--text-muted); }
+
+    /* Confidence model */
+    .conf-section { background: var(--bg-dark); }
+
+    .conf-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; margin-top: 44px; align-items: start;
+    }
+
+    .formula-box {
+      background: #0d1117; border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px;
+      font-family: ui-monospace, monospace; font-size: 12px;
+    }
+
+    .formula-title {
+      font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 14px;
+    }
+
+    .formula-main {
+      font-size: 15px; font-weight: 700; color: var(--blue-light);
+      background: rgba(59,130,246,.06); border: 1px solid rgba(59,130,246,.2);
+      border-radius: 6px; padding: 12px 16px; margin-bottom: 20px;
+      letter-spacing: .02em;
+    }
+
+    .tier-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .tier-tbl th {
+      font-size: 9px; letter-spacing: .1em; color: var(--text-muted);
+      text-align: left; padding: 4px 0 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-tbl td {
+      padding: 6px 0; border-bottom: 1px solid rgba(42,51,64,.45);
+    }
+    .tier-tbl td:last-child { text-align: right; font-weight: 700; }
+    .tier-tbl td.g { color: var(--green); }
+    .tier-tbl td.b { color: var(--blue);  }
+    .tier-tbl td.y { color: var(--amber); }
+    .tier-tbl td.r { color: var(--red);   }
+
+    .conf-bars { margin-top: 8px; }
+    .conf-bar  { margin-bottom: 18px; }
+    .conf-bar-hdr {
+      display: flex; justify-content: space-between;
+      font-size: 12px; margin-bottom: 6px;
+    }
+    .conf-bar-lbl { color: var(--text-sub); }
+    .conf-bar-val { font-family: ui-monospace, monospace; font-weight: 700; }
+    .conf-track {
+      height: 7px; background: var(--border);
+      border-radius: 4px; overflow: hidden;
+    }
+    .conf-fill {
+      height: 100%; border-radius: 4px; width: 0;
+      transition: width 1.6s ease;
+    }
+
+    /* ============================================================
+       IMPACT SECTION
+    ============================================================ */
+    .impact-section {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+    }
+
+    .impact-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 18px; margin-top: 44px;
+    }
+
+    .ic {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px 20px; text-align: center;
+    }
+
+    .ic-num {
+      font-size: 42px; font-weight: 900;
+      font-family: ui-monospace, monospace; line-height: 1; margin-bottom: 8px;
+    }
+    .ic-num.red  { color: var(--red);   }
+    .ic-num.blue { color: var(--blue);  }
+    .ic-num.grn  { color: var(--green); }
+    .ic-num.amb  { color: var(--amber); }
+    .ic-lbl { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+    .quote-block {
+      margin-top: 48px; border-left: 3px solid var(--blue);
+      padding: 22px 30px; background: var(--bg-card); border-radius: 0 10px 10px 0;
+    }
+    .quote-text  { font-size: 19px; line-height: 1.6; font-style: italic; }
+    .quote-src   { font-size: 12px; color: var(--text-muted); margin-top: 12px; font-family: ui-monospace, monospace; }
+
+    /* ============================================================
+       CTA
+    ============================================================ */
+    .cta-section {
+      padding: 120px 0;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-inner { max-width: 600px; padding: 0 36px; }
+
+    .cta-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; font-family: ui-monospace, monospace;
+      color: var(--purple); border: 1px solid var(--purple);
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 28px;
+      letter-spacing: .08em;
+    }
+
+    .cta-pill-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--purple); animation: blink 1.4s infinite;
+    }
+
+    .cta-title {
+      font-size: clamp(28px, 5vw, 48px); font-weight: 900;
+      letter-spacing: -.025em; margin-bottom: 14px;
+    }
+
+    .cta-body { font-size: 17px; color: var(--text-sub); line-height: 1.6; margin-bottom: 36px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .page-footer {
+      background: var(--bg-panel); border-top: 1px solid var(--border);
+      padding: 24px 36px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    .footer-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; color: var(--text-sub);
+      font-family: ui-monospace, monospace;
+    }
+
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text-main); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .problem-grid, .tech-grid, .conf-grid { grid-template-columns: 1fr; }
+      .stage-cards   { grid-template-columns: repeat(3, 1fr); }
+      .impact-cards  { grid-template-columns: repeat(2, 1fr); }
+      .compare       { grid-template-columns: 1fr; }
+      .cmp-panel     { border-radius: 8px; }
+      .cmp-panel.after { border-left: 1px solid var(--border); border-radius: 8px; }
+      .cmp-arrow     { display: none; }
+      .hero-stats    { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP NAV
+============================================================ -->
+<nav class="top-nav">
+  <a class="nav-brand" href="intro.html">
+    <div class="nav-badge">M</div>
+    <div>
+      <div class="nav-title">MARGADARSHAN</div>
+      <div class="nav-subtitle mono">Nepal Road Intelligence System</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <span class="gemma-pill">✦ GEMMA 4 · 31B</span>
+    <a class="btn-dash" href="index.html">Live Dashboard →</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Nepal mountain silhouette (CSS SVG art) -->
+  <svg class="hero-mountains" viewBox="0 0 1400 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Back range -->
+    <polygon points="0,320 0,220 60,180 130,200 200,120 270,155 340,70 410,115 480,40 550,90 620,55 690,100 760,30 830,80 900,45 970,95 1040,20 1110,70 1180,50 1250,95 1320,65 1400,110 1400,320" fill="#1a2026"/>
+    <!-- Mid range -->
+    <polygon points="0,320 0,260 90,230 180,250 270,185 360,215 450,155 540,185 630,130 720,165 810,105 900,145 990,95 1080,140 1170,110 1260,150 1350,125 1400,155 1400,320" fill="#12161a" opacity="0.7"/>
+    <!-- Foreground hills -->
+    <polygon points="0,320 0,295 140,280 280,290 420,270 560,285 700,265 840,282 980,260 1120,278 1260,268 1400,280 1400,320" fill="#0a0f14" opacity="0.9"/>
+    <!-- Snow caps -->
+    <polygon points="480,40 460,65 500,60" fill="rgba(240,244,248,0.15)"/>
+    <polygon points="760,30 740,55 780,50" fill="rgba(240,244,248,0.15)"/>
+    <polygon points="1040,20 1020,48 1060,44" fill="rgba(240,244,248,0.15)"/>
+    <polygon points="340,70 320,95 360,90" fill="rgba(240,244,248,0.12)"/>
+    <polygon points="900,45 882,68 920,65" fill="rgba(240,244,248,0.12)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-kicker">BUILD WITH GEMMA · ROUTE INTELLIGENCE TRACK · KATHMANDU UNIVERSITY</div>
+
+    <h1 class="hero-h">मार्गदर्शन</h1>
+    <div class="hero-roman mono">MARGADARSHAN</div>
+
+    <p class="hero-desc">
+      <strong>Nine roads in Nepal are blocked right now.</strong> Your routing app shows them as open.<br>
+      The data exists — Nepal Police publish it every morning, in Nepali prose, in a bulletin.<br>
+      No machine can read it. Until now.
+    </p>
+
+    <!-- Live bulletin mockup with typewriter -->
+    <div class="bulletin-box">
+      <div id="bulletin-display" class="bulletin-line">
+        <span class="bulletin-ne"></span><span class="blink-cur"></span>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-stat-num red" id="cnt-roads">0</span>
+        <span class="h-stat-lbl">roads blocked today</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num blue" id="cnt-events">0</span>
+        <span class="h-stat-lbl">active events tracked</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num grn" id="cnt-latency">0</span>
+        <span class="h-stat-lbl">minutes to detection</span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a class="btn-primary" href="index.html">Enter Live Dashboard →</a>
+      <a class="btn-ghost" href="#architecture">How It Works ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-cue-line"></div>
+    <div class="scroll-cue-label mono">SCROLL</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     THE PROBLEM
+============================================================ -->
+<section class="section problem-section" id="problem">
+  <div class="container">
+    <div class="eyebrow reveal">THE PROBLEM</div>
+    <h2 class="s-title reveal reveal-delay-1">The data exists.<br>Machines can't read it.</h2>
+    <p class="s-body reveal reveal-delay-2">
+      Every morning, Nepal Police publish a road status bulletin. It's authoritative, timestamped,
+      and completely useless to any routing engine — it's Nepali prose, with no coordinates, no schema, no feed.
+    </p>
+
+    <div class="problem-grid">
+      <!-- Police bulletin document mockup -->
+      <div class="doc-mockup reveal reveal-delay-1">
+        <div class="doc-chrome">
+          <div class="doc-dot r"></div>
+          <div class="doc-dot y"></div>
+          <div class="doc-dot g"></div>
+          <span class="doc-chrome-title mono">नेपाल प्रहरी · सडक अवस्था बुलेटिन</span>
+        </div>
+        <div class="doc-body">
+          <div class="doc-header-block">
+            <div>नेपाल प्रहरी प्रधान कार्यालय</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:3px;">NEPAL POLICE HEADQUARTERS</div>
+            <div class="doc-stamp mono">सडक अवरोध सूचना · 07:00 NPT</div>
+          </div>
+          <div class="doc-line">
+            <span class="doc-num">१.</span>
+            <span><span class="doc-road">अरनिको राजमार्ग</span> <span class="doc-ne">कोदारी नजिक</span> <span class="doc-status">अवरुद्ध</span> <span class="doc-ne">— पहिरोका कारण, वैकल्पिक मार्ग छैन।</span></span>
+          </div>
+          <div class="doc-line">
+            <span class="doc-num">२.</span>
+            <span><span class="doc-road">मेची राजमार्ग</span> <span class="doc-ne">इलाम-९ मा</span> <span class="doc-status">बाधित</span> <span class="doc-ne">— नदी कटान, सुरक्षित मार्ग नखुलेको।</span></span>
+          </div>
+          <div class="doc-line">
+            <span class="doc-num">३.</span>
+            <span><span class="doc-road">पासाङ ल्हामु राजमार्ग</span> <span class="doc-ne">रसुवा, खाल्टे नजिक</span> <span class="doc-status">अवरुद्ध</span> <span class="doc-ne">— सुख्खा पहिरो।</span></span>
+          </div>
+          <div class="doc-line">
+            <span class="doc-num">४.</span>
+            <span><span class="doc-road">मुग्लिन–नारायणगढ</span> <span class="doc-ne">१५ किलो नजिक</span> <span class="doc-status">बाधित</span> <span class="doc-ne">— पहिरो, एकमार्गीय सञ्चालन।</span></span>
+          </div>
+          <div class="doc-line">
+            <span class="doc-num">५.</span>
+            <span><span class="doc-road">प्रिथ्वी राजमार्ग</span> <span class="doc-ne">फिस्लिङ नजिक</span> <span class="doc-status">अवरुद्ध</span> <span class="doc-ne">— सयौं सवारी अलपत्र।</span></span>
+          </div>
+          <div class="doc-line" style="opacity:.5">
+            <span class="doc-num">…</span>
+            <span class="doc-ne">+४ थप अवरोध</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>स्रोत: Nepal Police HQ</span>
+          <span class="mono">2026-07-31 · 07:00 NPT</span>
+        </div>
+      </div>
+
+      <!-- Problem right panel -->
+      <div class="reveal reveal-delay-2">
+        <ul class="problem-points">
+          <li class="problem-point">
+            <div class="pp-icon">🈳</div>
+            <div>
+              <div class="pp-title">Nepali prose — no machine-readable format</div>
+              <div class="pp-body">Road closures are published as narrative text in Devanāgarī script. No JSON, no XML, no feed. No routing engine can parse this directly.</div>
+            </div>
+          </li>
+          <li class="problem-point">
+            <div class="pp-icon">📍</div>
+            <div>
+              <div class="pp-title">No coordinates, no segment IDs</div>
+              <div class="pp-body">Locations are written as village names — with 4–5 transliteration variants (Fishling / Fisling / Phisling / फिस्लिङ). No lat/lon, no OSM node ID.</div>
+            </div>
+          </li>
+          <li class="problem-point">
+            <div class="pp-icon">🔄</div>
+            <div>
+              <div class="pp-title">Waze/Google can't help in Rolpa and Rasuwa</div>
+              <div class="pp-body">Commercial maps need multiple drivers reporting on the blocked road <em>plus</em> a working connection. Remote Himalayan districts have neither.</div>
+            </div>
+          </li>
+          <li class="problem-point">
+            <div class="pp-icon">⚠️</div>
+            <div>
+              <div class="pp-title">The information blackout is what kills</div>
+              <div class="pp-body">Ambulances reroute using intuition. Relief convoys wait at forks. The September 2024 floods blocked 41 road sections — dispatchers had no intelligence.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="impact-strip">
+          <div class="i-cell">
+            <span class="i-num" data-count="244">0</span>
+            <span class="i-lbl">killed, Sept 2024 floods</span>
+          </div>
+          <div class="i-cell">
+            <span class="i-num" data-count="46" style="color:var(--amber)">0</span>
+            <span class="i-lbl">billion NPR total damage</span>
+          </div>
+          <div class="i-cell">
+            <span class="i-num" data-count="41" style="color:var(--cyan)">0</span>
+            <span class="i-lbl">road sections blocked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ARCHITECTURE — ANIMATED C4 PIPELINE
+============================================================ -->
+<section class="section arch-section" id="architecture">
+  <div class="container">
+    <div class="eyebrow reveal">SYSTEM ARCHITECTURE</div>
+    <h2 class="s-title reveal reveal-delay-1">From Nepali prose<br>to a rerouted ambulance</h2>
+    <p class="s-body reveal reveal-delay-2">
+      Margadarshan is a six-stage intelligence pipeline. Each stage transforms raw,
+      unstructured signal into a structured, confidence-weighted road closure that
+      mutates the routing graph in real time.
+    </p>
+
+    <!-- ANIMATED C4 PIPELINE SVG -->
+    <div class="arch-svg-wrap reveal reveal-delay-3">
+      <svg id="pipeline-svg" viewBox="0 0 1100 420" width="1100" height="420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Arrow marker -->
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="#2a3340"/>
+          </marker>
+          <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="rgba(59,130,246,0.6)"/>
+          </marker>
+
+          <!-- Glow filter for Gemma -->
+          <filter id="glow-purple" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+
+          <!-- Path IDs for animateMotion -->
+          <!-- Source RONB → merge point -->
+          <path id="p-ronb"  d="M 195,85 Q 230,85 250,165" fill="none"/>
+          <!-- Source Police → merge point -->
+          <path id="p-pol"   d="M 195,195 L 250,195" fill="none"/>
+          <!-- Source SMS → merge point -->
+          <path id="p-sms"   d="M 195,305 Q 230,305 250,225" fill="none"/>
+          <!-- merge → safeguard -->
+          <path id="p-mg"    d="M 250,195 L 310,195" fill="none"/>
+          <!-- safeguard → gemma -->
+          <path id="p-sg"    d="M 430,195 L 480,195" fill="none"/>
+          <!-- gemma → maps -->
+          <path id="p-gm"    d="M 650,195 L 700,195" fill="none"/>
+          <!-- maps → store -->
+          <path id="p-ms"    d="M 820,195 L 870,195" fill="none"/>
+          <!-- store → route -->
+          <path id="p-sr"    d="M 990,155 Q 1010,155 1020,175" fill="none"/>
+          <!-- route → dashboard -->
+          <path id="p-rd"    d="M 990,235 Q 1010,235 1020,215" fill="none"/>
+        </defs>
+
+        <!-- ── BACKGROUND SECTIONS ─────────────────────────── -->
+        <rect x="8" y="8" width="1084" height="404" rx="12" fill="rgba(26,32,38,0.5)" stroke="#2a3340" stroke-width="1"/>
+
+        <!-- Input zone label -->
+        <text x="120" y="30" fill="#3b4a5c" font-size="9" font-family="ui-monospace,monospace" font-weight="700" letter-spacing="0.12em" text-anchor="middle">DATA SOURCES</text>
+        <line x1="20" y1="340" x2="220" y2="340" stroke="#2a3340" stroke-width="1" stroke-dasharray="3,4"/>
+
+        <!-- Pipeline zone label -->
+        <text x="610" y="30" fill="#3b4a5c" font-size="9" font-family="ui-monospace,monospace" font-weight="700" letter-spacing="0.12em" text-anchor="middle">INTELLIGENCE PIPELINE</text>
+
+        <!-- ── SOURCE NODES ─────────────────────────────────── -->
+        <!-- RONB / Facebook -->
+        <rect x="20" y="56" width="175" height="58" rx="7" class="n-src"/>
+        <text x="107" y="80" class="pt">📡 RONB / Facebook</text>
+        <text x="107" y="97" class="ps">Social media feed scraper</text>
+        <text x="107" y="109" class="ps" style="fill:#3b82f6">28 posts/day avg</text>
+
+        <!-- Police Bulletin -->
+        <rect x="20" y="166" width="175" height="58" rx="7" class="n-src"/>
+        <text x="107" y="190" class="pt">🏛️ Police Bulletin</text>
+        <text x="107" y="207" class="ps">Nepal Police HQ · 07:00 NPT</text>
+        <text x="107" y="219" class="ps" style="fill:#3b82f6">14 notices/day avg</text>
+
+        <!-- SMS Hotline -->
+        <rect x="20" y="276" width="175" height="58" rx="7" class="n-src"/>
+        <text x="107" y="300" class="pt">📱 SMS Hotline</text>
+        <text x="107" y="317" class="ps">Citizen reports · Unstructured</text>
+        <text x="107" y="329" class="ps" style="fill:#3b82f6">4 reports/day avg</text>
+
+        <!-- Connection lines: sources → converge -->
+        <path d="M 195,85 Q 235,85 260,165" stroke="#2a3340" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+        <line x1="195" y1="195" x2="260" y2="195" stroke="#2a3340" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M 195,305 Q 235,305 260,225" stroke="#2a3340" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+        <!-- ── SAFEGUARD ──────────────────────────────────────── -->
+        <rect x="260" y="152" width="170" height="86" rx="7" class="n-guard"/>
+        <text x="345" y="183" class="pt" style="fill:#fca5a5">🛡️ AI Safeguard</text>
+        <text x="345" y="200" class="ps">Adversarial injection filter</text>
+        <text x="345" y="212" class="ps">Hallucination rejection</text>
+        <text x="345" y="229" class="ps" style="fill:#ef4444">Gemma safety layer</text>
+
+        <!-- Safeguard → Gemma arrow -->
+        <line x1="430" y1="195" x2="478" y2="195" stroke="#2a3340" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ── GEMMA 4 31B (central, larger) ─────────────────── -->
+        <rect x="480" y="125" width="170" height="140" rx="9" class="n-gemma gemma-glow"/>
+        <!-- Inner glow ring -->
+        <rect x="484" y="129" width="162" height="132" rx="7" fill="none" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+        <text x="565" y="168" font-size="22" text-anchor="middle">✦</text>
+        <text x="565" y="192" class="pt" style="fill:#c4b5fd">GEMMA 4 (31B)</text>
+        <text x="565" y="210" class="ps">Structured extraction</text>
+        <text x="565" y="224" class="ps">JSON schema enforcement</text>
+        <text x="565" y="238" class="ps" style="fill:#8b5cf6">temp=0.1 · offline inference</text>
+        <!-- Gemma badge -->
+        <rect x="508" y="248" width="114" height="14" rx="3" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+        <text x="565" y="259" class="ps" style="fill:#8b5cf6;font-size:8px">RUNS OFFLINE · NO API CALLS</text>
+
+        <!-- Gemma → Maps -->
+        <line x1="650" y1="195" x2="698" y2="195" stroke="#2a3340" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ── GOOGLE MAPS GEOCODING ──────────────────────────── -->
+        <rect x="700" y="152" width="170" height="86" rx="7" class="n-maps"/>
+        <text x="785" y="183" class="pt" style="fill:#6ee7b7">🗺️ Google Maps</text>
+        <text x="785" y="200" class="ps">Geocoding API</text>
+        <text x="785" y="212" class="ps">Gazetteer alias resolution</text>
+        <text x="785" y="229" class="ps" style="fill:#10b981">lat/lon · segment snap</text>
+
+        <!-- Maps → Store + Route Engine -->
+        <line x1="870" y1="180" x2="930" y2="155" stroke="#2a3340" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="870" y1="210" x2="930" y2="235" stroke="#2a3340" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- ── EVENT STORE ─────────────────────────────────────── -->
+        <rect x="930" y="118" width="148" height="74" rx="7" class="n-store"/>
+        <text x="1004" y="147" class="pt" style="fill:#fde68a">💾 Event Store</text>
+        <text x="1004" y="164" class="ps">Confidence-weighted</text>
+        <text x="1004" y="176" class="ps">closure records</text>
+        <text x="1004" y="188" class="ps" style="fill:#f59e0b">temporal decay model</text>
+
+        <!-- ── ROUTE ENGINE ────────────────────────────────────── -->
+        <rect x="930" y="208" width="148" height="74" rx="7" class="n-route"/>
+        <text x="1004" y="237" class="pt" style="fill:#67e8f9">🧭 Route Engine</text>
+        <text x="1004" y="254" class="ps">NetworkX A* + λ=5.0</text>
+        <text x="1004" y="266" class="ps">confidence edge weights</text>
+        <text x="1004" y="278" class="ps" style="fill:#06b6d4">reroute / no-route output</text>
+
+        <!-- Store + Route → Dashboard (feedback loop) -->
+        <path d="M 1078,155 Q 1090,155 1090,195" stroke="#2a3340" stroke-width="1" fill="none"/>
+        <path d="M 1090,195 Q 1090,245 1078,245" stroke="#2a3340" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+
+        <!-- Feedback loop label -->
+        <text x="1094" y="198" fill="#3b4a5c" font-size="8" font-family="ui-monospace,monospace" text-anchor="middle" transform="rotate(90,1094,198)">LOOP</text>
+
+        <!-- Bottom: confidence formula -->
+        <rect x="20" y="355" width="790" height="50" rx="6" fill="rgba(13,17,23,0.6)" stroke="#2a3340" stroke-width="1"/>
+        <text x="415" y="373" fill="#6b7a8d" font-size="9" font-family="ui-monospace,monospace" letter-spacing="0.1em" text-anchor="middle">CONFIDENCE MODEL</text>
+        <text x="415" y="394" fill="#60a5fa" font-size="12" font-family="ui-monospace,monospace" font-weight="700" text-anchor="middle">edge_weight = base_cost / max(source_tier × corroboration × decay, 0.01)</text>
+
+        <!-- ══ ANIMATED DATA PACKETS ════════════════════════════ -->
+
+        <!-- RONB source packets (blue, delayed loop) -->
+        <circle class="pk-blue" r="5">
+          <animateMotion dur="3.6s" repeatCount="indefinite" begin="0s">
+            <mpath href="#p-ronb"/>
+          </animateMotion>
+        </circle>
+        <circle class="pk-blue" r="4" opacity="0.6">
+          <animateMotion dur="3.6s" repeatCount="indefinite" begin="1.2s">
+            <mpath href="#p-ronb"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Police source packets (blue) -->
+        <circle class="pk-blue" r="5">
+          <animateMotion dur="4s" repeatCount="indefinite" begin="0.6s">
+            <mpath href="#p-pol"/>
+          </animateMotion>
+        </circle>
+
+        <!-- SMS packets (cyan) -->
+        <circle class="pk-cyan" r="4">
+          <animateMotion dur="5s" repeatCount="indefinite" begin="1.8s">
+            <mpath href="#p-sms"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Merge → Safeguard packets -->
+        <circle class="pk-blue" r="5">
+          <animateMotion dur="1s" repeatCount="indefinite" begin="0.5s">
+            <mpath href="#p-mg"/>
+          </animateMotion>
+        </circle>
+        <circle class="pk-red" r="4" opacity="0.7">
+          <animateMotion dur="1s" repeatCount="indefinite" begin="1.5s">
+            <mpath href="#p-mg"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Safeguard → Gemma (purple, slower — "processing") -->
+        <circle class="pk-purple" r="6">
+          <animateMotion dur="1.4s" repeatCount="indefinite" begin="0.9s">
+            <mpath href="#p-sg"/>
+          </animateMotion>
+        </circle>
+        <circle class="pk-purple" r="4" opacity="0.5">
+          <animateMotion dur="1.4s" repeatCount="indefinite" begin="2.1s">
+            <mpath href="#p-sg"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Gemma → Maps (green — geocoded payload) -->
+        <circle class="pk-green" r="5">
+          <animateMotion dur="1.1s" repeatCount="indefinite" begin="1.2s">
+            <mpath href="#p-gm"/>
+          </animateMotion>
+        </circle>
+        <circle class="pk-green" r="4" opacity="0.6">
+          <animateMotion dur="1.1s" repeatCount="indefinite" begin="2.8s">
+            <mpath href="#p-gm"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Maps → Store (amber) -->
+        <circle class="pk-amber" r="5">
+          <animateMotion dur="1.2s" repeatCount="indefinite" begin="1.6s">
+            <mpath href="#p-ms"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Maps → Route (cyan) -->
+        <circle class="pk-cyan" r="5">
+          <animateMotion dur="1.2s" repeatCount="indefinite" begin="2s">
+            <mpath href="#p-ms"/>
+          </animateMotion>
+        </circle>
+
+        <!-- Gemma "thinking" orbit dots -->
+        <circle r="3" fill="rgba(139,92,246,0.8)">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 565 195" to="360 565 195" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="cx" values="565" dur="3s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Gemma inner pulsing ring -->
+        <circle cx="565" cy="195" r="54" fill="none" stroke="rgba(139,92,246,0.15)" stroke-width="1">
+          <animate attributeName="r" values="54;64;54" dur="2.2s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.15;0.05;0.15" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+
+      </svg>
+    </div>
+
+    <!-- Stage cards -->
+    <div class="stage-cards">
+      <div class="sc src reveal reveal-delay-1">
+        <div class="sc-icon">📡</div>
+        <div class="sc-title">INGESTION</div>
+        <div class="sc-tech">Facebook · DoR · SMS</div>
+        <div class="sc-body">Three signal sources: RONB Facebook feed, Nepal Police bulletins, SMS hotline reports. Raw unstructured text.</div>
+      </div>
+      <div class="sc guard reveal reveal-delay-2">
+        <div class="sc-icon">🛡️</div>
+        <div class="sc-title">SAFEGUARD</div>
+        <div class="sc-tech">Gemma safety layer</div>
+        <div class="sc-body">Intercepts adversarial injections, hallucinated closures, and off-topic inputs before they reach extraction.</div>
+      </div>
+      <div class="sc gemma reveal reveal-delay-3">
+        <div class="sc-icon">✦</div>
+        <div class="sc-title">GEMMA EXTRACTION</div>
+        <div class="sc-tech">gemma4 · 31B · offline</div>
+        <div class="sc-body">Structured extraction from Nepali prose → typed closure record (road, cause, status, location string).</div>
+      </div>
+      <div class="sc maps reveal reveal-delay-4">
+        <div class="sc-icon">🗺️</div>
+        <div class="sc-title">GEOCODING</div>
+        <div class="sc-tech">Google Maps API</div>
+        <div class="sc-body">Gazetteer alias table resolves transliteration variants → lat/lon → OSM segment snap via NetworkX.</div>
+      </div>
+      <div class="sc store reveal reveal-delay-1">
+        <div class="sc-icon">💾</div>
+        <div class="sc-title">EVENT STORE</div>
+        <div class="sc-tech">FastAPI · PostgreSQL</div>
+        <div class="sc-body">Confidence-weighted closure records with temporal decay. Source tier × corroboration × decay → score.</div>
+      </div>
+      <div class="sc route reveal reveal-delay-2">
+        <div class="sc-icon">🧭</div>
+        <div class="sc-title">ROUTE ENGINE</div>
+        <div class="sc-tech">NetworkX A* · λ=5.0</div>
+        <div class="sc-body">A* with callable confidence weight. Routes around closures or surfaces a "no route exists" answer honestly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TECH STACK
+============================================================ -->
+<section class="section tech-section" id="technology">
+  <div class="container">
+    <div class="eyebrow reveal">TECHNOLOGY</div>
+    <h2 class="s-title reveal reveal-delay-1">Built on Gemma.<br>Runs without internet.</h2>
+    <p class="s-body reveal reveal-delay-2">
+      The judging requirement is "core utilization of Gemma, not a wrapper."
+      Margadarshan runs Gemma locally for structured extraction — no cloud, no API cost,
+      no captive portal risk. Turn on airplane mode. Watch it work.
+    </p>
+
+    <div class="tech-grid">
+      <!-- Gemma 4 Card -->
+      <div class="tc gemma reveal reveal-delay-1">
+        <div class="tc-logo">✦</div>
+        <div class="tc-name">Gemma 4 (31B)</div>
+        <div class="tc-sub mono">PRIMARY INFERENCE ENGINE</div>
+        <div class="tc-body">
+          Gemma 4's 31B model runs structured extraction from Nepali-language police bulletins.
+          Strict JSON schema enforcement with temp=0.1 ensures machine-readable output every time.
+        </div>
+        <div class="tc-specs">
+          <div class="spec-row"><span class="spec-lbl">Model family</span><span class="spec-val pur">gemma4 · 31B params</span></div>
+          <div class="spec-row"><span class="spec-lbl">Inference mode</span><span class="spec-val grn">Local · Offline</span></div>
+          <div class="spec-row"><span class="spec-lbl">Input language</span><span class="spec-val">Nepali (Devanāgarī)</span></div>
+          <div class="spec-row"><span class="spec-lbl">Output format</span><span class="spec-val">Typed JSON schema</span></div>
+          <div class="spec-row"><span class="spec-lbl">Safety guard</span><span class="spec-val grn">Enabled (layer 1)</span></div>
+          <div class="spec-row"><span class="spec-lbl">API cost</span><span class="spec-val grn">₹0 · Zero cloud</span></div>
+        </div>
+      </div>
+
+      <!-- Google Maps Card -->
+      <div class="tc maps reveal reveal-delay-2">
+        <div class="tc-logo">🗺️</div>
+        <div class="tc-name">Google Maps API</div>
+        <div class="tc-sub mono">GEOCODING + SEGMENT ROUTING</div>
+        <div class="tc-body">
+          Google Maps Geocoding API resolves Nepali location strings to lat/lon coordinates.
+          A pre-built gazetteer alias table handles transliteration variants. Segment IDs are
+          snapped to OSM nodes via NetworkX in-memory.
+        </div>
+        <div class="tc-specs">
+          <div class="spec-row"><span class="spec-lbl">API endpoint</span><span class="spec-val blu">Geocoding API v3</span></div>
+          <div class="spec-row"><span class="spec-lbl">Segment snap</span><span class="spec-val">ox.nearest_nodes()</span></div>
+          <div class="spec-row"><span class="spec-lbl">Alias table</span><span class="spec-val grn">Pre-built offline</span></div>
+          <div class="spec-row"><span class="spec-lbl">Fallback</span><span class="spec-val">BM25 OSM name search</span></div>
+          <div class="spec-row"><span class="spec-lbl">Encoding</span><span class="spec-val">Google polyline decoder</span></div>
+          <div class="spec-row"><span class="spec-lbl">Route output</span><span class="spec-val blu">Leaflet polyline</span></div>
+        </div>
+      </div>
+
+      <!-- FastAPI Backend Card -->
+      <div class="tc api reveal reveal-delay-3">
+        <div class="tc-logo">⚡</div>
+        <div class="tc-name">FastAPI Backend</div>
+        <div class="tc-sub mono">INTELLIGENCE API · PYTHON</div>
+        <div class="tc-body">
+          Six REST endpoints expose the full intelligence pipeline. The backend runs in DEMO_MODE
+          with preloaded fixture events when no API key is available — critical for hackathon
+          environments with blocked networks.
+        </div>
+        <div class="tc-specs">
+          <div class="spec-row"><span class="spec-lbl">POST /api/simulate</span><span class="spec-val grn">Gemma pipeline</span></div>
+          <div class="spec-row"><span class="spec-lbl">GET /api/events/active</span><span class="spec-val blu">8 live events</span></div>
+          <div class="spec-row"><span class="spec-lbl">GET /api/route</span><span class="spec-val">18-segment graph</span></div>
+          <div class="spec-row"><span class="spec-lbl">GET /api/metrics</span><span class="spec-val">24h ingestion stats</span></div>
+          <div class="spec-row"><span class="spec-lbl">DEMO_MODE</span><span class="spec-val grn">Offline fallback</span></div>
+          <div class="spec-row"><span class="spec-lbl">Status</span><span class="spec-val grn">✓ All endpoints 200</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before / After comparison -->
+    <div class="compare reveal" style="margin-top:48px;">
+      <div class="cmp-panel before">
+        <div class="cmp-lbl bef">INPUT · NEPALI PROSE</div>
+        <div class="nt">मुग्लिन–नारायणगढ सडकखण्डको</div>
+        <div class="nt">१५ किलो नजिक <span class="jb">पहिरो जाँदा</span> सडक</div>
+        <div class="nt"><span class="jb">अवरुद्ध</span> भएको र सयौं</div>
+        <div class="nt">सवारी साधन अलपत्र परेका छन्।</div>
+        <br>
+        <div class="nt" style="opacity:.5">— Nepal Police HQ Bulletin, 07:00 NPT</div>
+      </div>
+      <div class="cmp-arrow">✦</div>
+      <div class="cmp-panel after">
+        <div class="cmp-lbl aft">GEMMA OUTPUT · STRUCTURED JSON</div>
+        <div><span class="jk">"road"</span>: <span class="jv">"Muglin–Narayanghat"</span>,</div>
+        <div><span class="jk">"cause"</span>: <span class="jv">"LANDSLIDE"</span>,</div>
+        <div><span class="jk">"status"</span>: <span class="jv">"BLOCKED"</span>,</div>
+        <div><span class="jk">"location"</span>: <span class="jv">"15 Kilo marker"</span>,</div>
+        <div><span class="jk">"confidence"</span>: <span class="jn">0.81</span>,</div>
+        <div><span class="jk">"segment_id"</span>: <span class="jv">"SEG-06caa99"</span>,</div>
+        <div><span class="jk">"source_tier"</span>: <span class="jv">"police_bulletin"</span>,</div>
+        <div><span class="jk">"lat"</span>: <span class="jn">27.8652</span>, <span class="jk">"lon"</span>: <span class="jn">84.5831</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONFIDENCE MODEL
+============================================================ -->
+<section class="section conf-section" id="model">
+  <div class="container">
+    <div class="eyebrow reveal">CONFIDENCE MODEL</div>
+    <h2 class="s-title reveal reveal-delay-1">Not just closed or open —<br>how sure are we?</h2>
+    <p class="s-body reveal reveal-delay-2">
+      A single unverified social media post can never close a road. Police bulletins require
+      police-level corroboration. The confidence formula prevents spoofing while surfacing
+      genuine closures within minutes of publication.
+    </p>
+
+    <div class="conf-grid">
+      <div class="formula-box reveal reveal-delay-1">
+        <div class="formula-title">CONFIDENCE FORMULA</div>
+        <div class="formula-main mono">
+          edge_weight = base_cost / max(confidence, 0.01)
+        </div>
+        <div class="formula-title" style="margin-top:8px;">WHERE confidence =</div>
+        <div class="formula-main mono" style="font-size:12px;">
+          source_tier × corroboration × temporal_decay
+        </div>
+
+        <div style="margin-top:20px;">
+          <table class="tier-tbl">
+            <thead>
+              <tr><th>SOURCE</th><th>TIER WEIGHT</th><th>MAX CONF</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Police bulletin</td><td>1.00</td><td class="g">1.00 → RED</td></tr>
+              <tr><td>National daily</td><td>0.85</td><td class="b">0.85 → RED</td></tr>
+              <tr><td>Online news</td><td>0.70</td><td class="y">0.70 → YELLOW</td></tr>
+              <tr><td>Social media</td><td>0.40</td><td class="r">0.40 → GREY (MAX)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:18px; font-size:10px; color:var(--text-muted); line-height:1.6; font-family:ui-monospace,monospace;">
+          Social media alone can NEVER produce a RED closure.<br>
+          Corroboration: 1 source=0.70, 2 sources=0.90, 3+=1.00<br>
+          Decay: Landslide 48h half-life · Flood 6h · Night closure ∞
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="conf-bar-title" style="font-size:13px;font-weight:700;margin-bottom:20px;">
+          Live confidence distribution (8 active events)
+        </div>
+        <div class="conf-bars">
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">Muglin–Narayanghat Landslide</span>
+              <span class="conf-bar-val" style="color:var(--red)">0.81</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--red)" data-width="81"></div>
+            </div>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">Araniko Hwy at Kodari — Police</span>
+              <span class="conf-bar-val" style="color:var(--red)">0.97</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--red)" data-width="97"></div>
+            </div>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">Prithvi Hwy, Fishling — RONB</span>
+              <span class="conf-bar-val" style="color:var(--amber)">0.63</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--amber)" data-width="63"></div>
+            </div>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">Mechi Hwy, Ilam — SMS only</span>
+              <span class="conf-bar-val" style="color:var(--text-muted)">0.28</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--text-muted)" data-width="28"></div>
+            </div>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">BP Highway Night Closure (∞)</span>
+              <span class="conf-bar-val" style="color:var(--blue)">1.00</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--blue)" data-width="100"></div>
+            </div>
+          </div>
+          <div class="conf-bar">
+            <div class="conf-bar-hdr">
+              <span class="conf-bar-lbl">Pasang Lhamu, Rasuwa — Police</span>
+              <span class="conf-bar-val" style="color:var(--red)">0.91</span>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" style="background:var(--red)" data-width="91"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confidence legend -->
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:11px;color:var(--text-muted);">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block"></span>≥0.70 RED / CLOSED</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block"></span>0.40–0.70 YELLOW</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--text-muted);display:inline-block"></span>&lt;0.40 GREY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     IMPACT
+============================================================ -->
+<section class="section impact-section" id="impact">
+  <div class="container">
+    <div class="eyebrow reveal">REAL-WORLD IMPACT</div>
+    <h2 class="s-title reveal reveal-delay-1">SataMarga doesn't prevent floods.<br>It prevents the information blackout.</h2>
+
+    <div class="impact-cards">
+      <div class="ic reveal reveal-delay-1">
+        <div class="ic-num red" data-count="244">0</div>
+        <div class="ic-lbl">people killed in September 2024 Nepal floods</div>
+      </div>
+      <div class="ic reveal reveal-delay-2">
+        <div class="ic-num amb" data-count="38" data-suffix=".9B">0</div>
+        <div class="ic-lbl">NPR in physical infrastructure loss alone</div>
+      </div>
+      <div class="ic reveal reveal-delay-3">
+        <div class="ic-num blue" data-count="41">0</div>
+        <div class="ic-lbl">road sections blocked — no unified intelligence</div>
+      </div>
+      <div class="ic reveal reveal-delay-4">
+        <div class="ic-num grn">
+          <span id="live-counter" class="mono">8</span>
+        </div>
+        <div class="ic-lbl">active events tracked right now by Margadarshan</div>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <div class="quote-text">
+        "The information existed. It was in a police bulletin, in Nepali, in prose.
+        Nobody's routing engine could read it. Margadarshan listens."
+      </div>
+      <div class="quote-src mono">— Margadarshan · Route Intelligence Track · Build With Gemma Hackathon 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section class="cta-section" id="enter">
+  <div class="cta-inner">
+    <div class="cta-pill reveal">
+      <div class="cta-pill-dot"></div>
+      <span>GEMMA 4 · 31B · LIVE INFERENCE</span>
+    </div>
+    <h2 class="cta-title reveal reveal-delay-1">See it work<br>in real time.</h2>
+    <p class="cta-body reveal reveal-delay-2">
+      Enter the live intelligence dashboard — simulate Gemma extraction on real Nepali text,
+      watch the pipeline execute stage by stage, and route around active closures on the map.
+    </p>
+    <div class="reveal reveal-delay-3">
+      <a class="btn-primary" href="index.html" style="font-size:16px;padding:16px 40px;margin-right:12px">
+        Enter Live Dashboard →
+      </a>
+      <a class="btn-ghost" href="#architecture" style="font-size:14px;padding:16px 28px;">
+        Back to Architecture ↑
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="page-footer">
+  <div class="footer-brand">
+    <div class="nav-badge" style="width:20px;height:20px;font-size:11px;">M</div>
+    MARGADARSHAN · मार्गदर्शन
+  </div>
+  <div style="color:var(--text-muted);font-size:11px;">
+    Build With Gemma: Margadarshan · Route Intelligence Track · KU Dhulikhel · 2026-07-31<br>
+    <span style="opacity:.5">Powered by Gemma 4 (31B) · Google Maps API · FastAPI · NetworkX A* · Leaflet</span>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Dashboard</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#technology">Technology</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  'use strict';
+
+  /* ── Scroll reveal ─────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('vis');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Animated counter ──────────────────────────── */
+  function animateCount(el, target, duration, suffix) {
+    const start = performance.now();
+    const update = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const val = Math.round(t * t * target); // ease-in
+      el.textContent = val + (suffix || '');
+      if (t < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  /* Trigger counters when visible */
+  const countEls = document.querySelectorAll('[data-count]');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        animateCount(el, parseInt(el.dataset.count), 1800, el.dataset.suffix || '');
+        countObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObs.observe(el));
+
+  /* ── Hero stat counters ─────────────────────────── */
+  function heroCounter(id, target, suffix, delay) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) animateCount(el, target, 1500, suffix || '');
+    }, delay);
+  }
+
+  window.addEventListener('load', () => {
+    heroCounter('cnt-roads',  9, '', 400);
+    heroCounter('cnt-events', 8, '', 700);
+    // Latency is < 5 min — not a countable number, just reveal
+    setTimeout(() => {
+      const el = document.getElementById('cnt-latency');
+      if (el) { el.style.opacity = '0'; setTimeout(() => { el.textContent = '<5'; el.style.transition = 'opacity 0.8s'; el.style.opacity = '1'; }, 200); }
+    }, 1000);
+  });
+
+  /* ── Bulletin typewriter ────────────────────────── */
+  const bulletinLines = [
+    { text: 'अरनिको राजमार्ग: कोदारी नजिक अवरुद्ध (पहिरो)', type: 'road' },
+    { text: 'Araniko Highway blocked at Kodari — LANDSLIDE', type: 'en' },
+    { text: 'मेची राजमार्ग: इलाम-९ मा बाधित (नदी कटान)', type: 'road' },
+    { text: 'Prithvi Highway blocked at Fishling — hundreds stranded', type: 'en' },
+    { text: 'पासाङ ल्हामु राजमार्ग: रसुवा खाल्टे — सुख्खा पहिरो', type: 'road' },
+    { text: 'BP Highway 18:00–04:00 night closure (monsoon schedule ∞)', type: 'en' },
+  ];
+
+  const bulletinEl = document.getElementById('bulletin-display');
+  let bLine = 0;
+  let bChar = 0;
+  let bulletinTimer;
+
+  function typeBulletin() {
+    const line = bulletinLines[bLine];
+    if (bChar <= line.text.length) {
+      const typed = line.text.slice(0, bChar);
+      const cls = line.type === 'road' ? 'bulletin-road' : 'bulletin-ne';
+      bulletinEl.innerHTML = `<span class="${cls}">${typed}</span><span class="blink-cur"></span>`;
+      bChar++;
+      bulletinTimer = setTimeout(typeBulletin, bChar === 1 ? 600 : 38);
+    } else {
+      // Pause at end, then next line
+      setTimeout(() => {
+        bLine = (bLine + 1) % bulletinLines.length;
+        bChar = 0;
+        typeBulletin();
+      }, 2200);
+    }
+  }
+
+  setTimeout(typeBulletin, 1000);
+
+  /* ── Confidence bar fill on scroll ─────────────── */
+  const confFills = document.querySelectorAll('.conf-fill');
+  const confObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+        confObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  confFills.forEach(el => confObs.observe(el));
+
+  /* ── Live event counter pulse ───────────────────── */
+  const liveCount = document.getElementById('live-counter');
+  if (liveCount) {
+    setInterval(() => {
+      liveCount.style.opacity = '0.4';
+      setTimeout(() => { liveCount.style.opacity = '1'; }, 300);
+    }, 3000);
+  }
+
+  /* ── Smooth scroll for anchor links ────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Margadarshan — Nepali Road-Closure Intelligence</title>
+  
+  <!-- Leaflet CSS from CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-viewport">
+
+    <!-- ZONE 1: TOP STRIP -->
+    <header id="top-strip">
+      <div class="brand">
+        <div class="brand-badge">M</div>
+        <a href="intro.html" class="brand-title" style="text-decoration:none;color:inherit;cursor:pointer;" title="About Margadarshan">
+          MARGADARSHAN
+          <span class="brand-subtitle">Nepali Road-Closure Intelligence</span>
+        </a>
+        <div class="gemma-model-badge mono">
+          <span>✦ GEMMA 4 (31B) INFERENCE ENGINE</span>
+        </div>
+      </div>
+
+      <div class="live-clock mono" id="live-clock">
+        2026-07-31 09:55:35
+      </div>
+
+      <div class="top-right">
+        <button class="btn-hard-reset" id="btn-hard-reset" title="Hard reset MVP data to 3 active baseline events">
+          🔄 HARD RESET
+        </button>
+        <button class="api-live-badge" id="api-live-btn">
+          <span class="pulse-dot"></span>
+          <span>API LIVE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ZONE 2: LEFT PANE -->
+    <aside id="left-pane">
+      <div>
+        <div class="pane-title">Ingestion Metrics (24h)</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-number mono" id="stat-fb">28</div>
+            <div class="stat-label">FB Scraped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number mono" id="stat-ingested">14</div>
+            <div class="stat-label">Gov/SMS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number mono" id="stat-positive">9</div>
+            <div class="stat-label">Positive</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source Health Status Strip (Task 2a) -->
+      <div>
+        <div class="pane-title">Source Health Status</div>
+        <div class="source-health-container" id="source-health-strip">
+          <div class="source-health-row">
+            <span><span class="source-health-indicator"></span>DoR / Police Notices</span>
+            <span class="mono muted" style="font-size:10px;">14 fetched · 10 pos</span>
+          </div>
+          <div class="source-health-row">
+            <span><span class="source-health-indicator"></span>RONB &amp; FB Feed</span>
+            <span class="mono muted" style="font-size:10px;">28 fetched · 18 pos</span>
+          </div>
+          <div class="source-health-row">
+            <span><span class="source-health-indicator"></span>SMS Hotline Feed</span>
+            <span class="mono muted" style="font-size:10px;">4 fetched · 3 pos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulate Box & Batch Mode (Task 2c) -->
+      <div class="simulate-box">
+        <div class="pane-title">Gemma Pipeline Live Test</div>
+        <div class="sim-buttons-group">
+          <button class="btn-simulate" id="btn-simulate">⚡ SINGLE</button>
+          <button class="btn-simulate batch-btn" id="btn-simulate-batch">🚀 BATCH (5)</button>
+        </div>
+
+        <div id="sim-output-container" style="display: none;">
+          <!-- Pipeline Stage Progress -->
+          <div id="pipeline-progress">
+            <div class="pl-stage" id="pl-safeguard">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">🛡️ AI Safeguard Filter</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+            <div class="pl-stage" id="pl-ingest">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">📥 Ingestion</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+            <div class="pl-stage" id="pl-extract">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">🤖 Gemma Extraction</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+            <div class="pl-stage" id="pl-geotag">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">🗺️ GeoTag (Google Maps)</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+            <div class="pl-stage" id="pl-temporal">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">⏱️ Temporal Range</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+            <div class="pl-stage" id="pl-store">
+              <span class="pl-dot pl-queued"></span>
+              <span class="pl-name">💾 Event Store</span>
+              <span class="pl-status mono">QUEUED</span>
+            </div>
+          </div>
+          <!-- Result Card -->
+          <div class="sim-output-card" id="sim-output-card" style="display:none;">
+            <!-- Safeguard Alarm Banner (Shown when input is intercepted/rejected) -->
+            <div class="safeguard-alert-banner" id="safeguard-alert-banner" style="display: none;">
+              <div class="safeguard-alert-header">
+                <span>🛡️ SAFEGUARD FILTER ALARM</span>
+                <span class="safeguard-cat-tag" id="safeguard-cat-tag">ADVERSARIAL_INJECTION</span>
+              </div>
+              <div class="safeguard-alert-body" id="safeguard-alert-body">
+                Intercepted misleading or invalid input before Gemma extraction.
+              </div>
+            </div>
+
+            <div style="font-weight:600; font-size:11px;" id="sim-summary-title">Injected Raw Text:</div>
+            <div class="sim-raw-text mono" id="sim-raw-text">Loading...</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <span class="sim-result-badge type-tag landslide" id="sim-type-badge">LANDSLIDE</span>
+              <span class="mono" style="font-size:10px; color:var(--text-muted);" id="sim-conf">Conf: 0.81</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMS-Style Free-Text Box (Task 2d) -->
+      <div class="sms-input-box">
+        <div class="pane-title" style="margin-bottom:2px;">SMS Free-Text Ingestion</div>
+        <textarea id="sms-text" class="sms-textarea" placeholder="e.g. 'Mugling landslide, road blocked' or 'curfew near Butwal tonight'"></textarea>
+        <button class="btn-sms-submit" id="btn-sms-submit">💬 TEST SMS TEXT LIVE</button>
+      </div>
+
+      <div style="flex:1; display:flex; flex-direction:column; min-height:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div class="pane-title" id="active-events-header" style="margin-bottom:0;">Active Events</div>
+          <button class="btn-reset-small" id="btn-reset-small" title="Hard reset to baseline 3 events">🔄 RESET</button>
+        </div>
+        <div class="events-quick-list" id="events-quick-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONE 3: CENTRE MAP & ROUTE FORM -->
+    <main id="centre-pane">
+      <!-- Floating Route Search Form -->
+      <form class="route-form-container" id="route-form">
+        <div class="route-form-group">
+          <label for="route-source">Source:</label>
+          <input type="text" id="route-source" class="route-input" value="Kathmandu" autocomplete="off">
+        </div>
+        <div class="route-form-group">
+          <label for="route-dest">Dest:</label>
+          <input type="text" id="route-dest" class="route-input" value="Butwal" autocomplete="off">
+        </div>
+        <button type="submit" class="btn-route">FIND FEASIBLE ROUTE</button>
+        <button type="button" class="btn-clear-route" id="btn-clear-route" style="display:none;">✕ CLEAR ROUTE</button>
+      </form>
+
+      <!-- Leaflet Map Container -->
+      <div id="map"></div>
+
+      <!-- Route Info Banner -->
+      <div class="route-summary-banner" id="route-banner" style="display: none;">
+        <span style="font-weight: 700; color: var(--primary-blue);" id="route-banner-title">Kathmandu → Butwal</span>
+        <span id="route-banner-status" style="color: var(--color-landslide); font-weight: 600;">1 Segment Impacted (SEG-014 Landslide)</span>
+      </div>
+    </main>
+
+    <!-- ZONE 4: RIGHT PANE -->
+    <aside id="right-pane">
+      <div class="pane-title">Event Detail Inspector</div>
+      
+      <div id="right-pane-content" style="height: 100%;">
+        <!-- Default Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div style="font-size: 24px; opacity: 0.5;">📍</div>
+          <div>Select an event marker or route segment to view full intelligence details</div>
+        </div>
+
+        <!-- Event Detail Card (Populated when active) -->
+        <div class="event-card-detail" id="event-card-detail" style="display: none;">
+          <div class="card-header-tag">
+            <span class="type-tag landslide" id="card-type-tag">LANDSLIDE</span>
+            <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="card-id">EVT-014</span>
+          </div>
+
+          <div class="event-title" id="card-title">Muglin-Narayanghat Landslide</div>
+
+          <div class="info-grid">
+            <div class="info-label">LOCATION</div>
+            <div class="info-value" id="card-location">Muglin–Narayanghat road near 15 Kilo</div>
+
+            <div class="info-label">SEGMENT ID</div>
+            <div class="info-value mono" id="card-segment">SEG-014</div>
+
+            <div class="info-label">SINCE</div>
+            <div class="info-value mono" id="card-since">2026-07-31T05:02:00Z</div>
+
+            <div class="info-label">EXPIRES</div>
+            <div class="info-value mono" id="card-expires">UNKNOWN (Needs Recheck)</div>
+
+            <div class="info-label">NEXT UPDATE</div>
+            <div class="info-value mono" id="card-next-trigger" style="color: var(--primary-blue); font-weight: 700;">In 2h 15m (Auto-Recheck)</div>
+
+            <div class="info-label">CONFIDENCE</div>
+            <div class="info-value mono" id="card-confidence">0.81</div>
+
+            <div class="info-label">SOURCE</div>
+            <div class="info-value" id="card-source">RONB Facebook</div>
+          </div>
+
+          <!-- Reverify Suggestion Block -->
+          <div class="reverify-box" id="card-reverify-box" style="display: none;">
+            <div class="reverify-title">
+              <span>⚠️ REVERIFICATION SUGGESTED (G_use_reverify)</span>
+            </div>
+            <div class="reverify-row">
+              <span class="lbl">ACTION:</span>
+              <span class="mono" font-weight="700" id="rev-action">CONTACT</span>
+            </div>
+            <div class="reverify-row">
+              <span class="lbl">TARGET:</span>
+              <span id="rev-target">DoR Division Office, Butwal (+977-71-540123)</span>
+            </div>
+            <div class="reverify-row">
+              <span class="lbl">REASON:</span>
+              <span id="rev-reason">no update in 8h</span>
+            </div>
+          </div>
+
+          <!-- Delete Event Action Button -->
+          <button class="btn-delete-event" id="btn-delete-event">🗑️ RESOLVE / DELETE THIS EVENT</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONE 5: BOTTOM STRIP -->
+    <footer id="bottom-strip">
+      <div class="timeline-header">
+        <span id="timeline-header-title">TIMELINE SCRUBBER (Past 24h &rarr; Next 24h)</span>
+        <div class="timeline-scope-tabs">
+          <button class="scope-tab-btn active" id="btn-scope-all">ALL EVENTS</button>
+          <button class="scope-tab-btn" id="btn-scope-route">ROUTE SCOPED</button>
+        </div>
+      </div>
+
+      <div class="timeline-track-area" id="timeline-track">
+        <div class="timeline-now-line"></div>
+        <div class="timeline-now-label">NOW</div>
+
+        <div class="timeline-axis-ticks">
+          <div class="axis-tick"><span class="axis-label">-24h</span></div>
+          <div class="axis-tick"><span class="axis-label">-18h</span></div>
+          <div class="axis-tick"><span class="axis-label">-12h</span></div>
+          <div class="axis-tick"><span class="axis-label">-6h</span></div>
+          <div class="axis-tick"><span class="axis-label" style="color:var(--primary-blue);">NOW</span></div>
+          <div class="axis-tick"><span class="axis-label">+6h</span></div>
+          <div class="axis-tick"><span class="axis-label">+12h</span></div>
+          <div class="axis-tick"><span class="axis-label">+18h</span></div>
+          <div class="axis-tick"><span class="axis-label">+24h</span></div>
+        </div>
+
+        <!-- Event Bars Rendered Here -->
+        <div id="timeline-bars-container"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- DEBUG MODAL FOR API LIVE PING -->
+  <div class="modal-backdrop" id="debug-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>API LIVE — Backend Endpoint Inspection</span>
+        <button class="modal-close-btn" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 11px; margin-bottom: 8px; color: var(--text-muted);">
+          Request: <span class="mono" style="color: var(--primary-blue);">GET /api/route?source=Kathmandu&amp;destination=Butwal</span>
+        </div>
+        <pre class="raw-json-code mono" id="debug-json-code">Loading API response...</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS from CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Main App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

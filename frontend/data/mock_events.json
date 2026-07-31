@@ -1,0 +1,114 @@
+[
+  {
+    "id": "EVT-014",
+    "segment_id": "SEG-014",
+    "type": "LANDSLIDE",
+    "title": "Muglin-Narayanghat Landslide",
+    "location_raw": "Muglin–Narayanghat road near 15 Kilo",
+    "lat": 27.8100,
+    "lon": 84.5200,
+    "geometry": [
+      [27.8395, 84.5598],
+      [27.8100, 84.5200],
+      [27.7800, 84.4800],
+      [27.7438, 84.4788]
+    ],
+    "since": "2026-07-31T05:02:00Z",
+    "expires_in": null,
+    "confidence": 0.95,
+    "source": "RONB Facebook",
+    "reverify": {
+      "action": "CONTACT",
+      "target": "DoR Division Office, Butwal (+977-71-540123)",
+      "reason": "no update in 8h, major debris blockage"
+    }
+  },
+  {
+    "id": "EVT-008",
+    "segment_id": "SEG-008",
+    "type": "FLOOD",
+    "title": "Roshi River Flash Flood",
+    "location_raw": "BP Highway near Chowkighat section",
+    "lat": 27.4800,
+    "lon": 85.8500,
+    "geometry": [
+      [27.4600, 85.8300],
+      [27.4800, 85.8500],
+      [27.5000, 85.8750],
+      [27.5250, 85.9000]
+    ],
+    "since": "2026-07-31T02:15:00Z",
+    "expires_in": "2026-07-31T14:00:00Z",
+    "confidence": 0.92,
+    "source": "DHM Weather Bulletin",
+    "reverify": {
+      "action": "CHECK_WEATHER",
+      "target": "DHM Simara Radar station",
+      "reason": "river level threshold exceeding warning limit"
+    }
+  },
+  {
+    "id": "EVT-003",
+    "segment_id": "SEG-003",
+    "type": "HEAVY_RAIN",
+    "title": "Heavy Rain & Waterlogging",
+    "location_raw": "Tribhuvan Highway at Sisneri",
+    "lat": 27.5600,
+    "lon": 85.1200,
+    "geometry": [
+      [27.5450, 85.1050],
+      [27.5600, 85.1200],
+      [27.5780, 85.1380],
+      [27.5950, 85.1550]
+    ],
+    "since": "2026-07-31T07:30:00Z",
+    "expires_in": "2026-07-31T11:30:00Z",
+    "confidence": 0.85,
+    "source": "Nepal Police Advisory",
+    "reverify": null
+  },
+  {
+    "id": "EVT-021",
+    "segment_id": "SEG-021",
+    "type": "ACCIDENT",
+    "title": "Freight Truck Rollover",
+    "location_raw": "Prithvi Highway near Malekhu Bridge",
+    "lat": 27.8100,
+    "lon": 84.8300,
+    "geometry": [
+      [27.7950, 84.8150],
+      [27.8100, 84.8300],
+      [27.8250, 84.8500],
+      [27.8400, 84.8700]
+    ],
+    "since": "2026-07-31T08:10:00Z",
+    "expires_in": "2026-07-31T10:00:00Z",
+    "confidence": 0.88,
+    "source": "Traffic Police FM",
+    "reverify": null
+  },
+  {
+    "id": "EVT-035",
+    "segment_id": "SEG-035",
+    "type": "CURFEW",
+    "title": "DAO Security Movement Order",
+    "location_raw": "Birgunj Custom Plaza Border",
+    "lat": 27.0000,
+    "lon": 84.8700,
+    "geometry": [
+      [26.9850, 84.8550],
+      [27.0000, 84.8700],
+      [27.0180, 84.8880],
+      [27.0350, 84.9050]
+    ],
+    "since": "2026-07-30T18:00:00Z",
+    "expires_in": null,
+    "confidence": 0.95,
+    "source": "DAO Parsa Notice",
+    "reverify": {
+      "action": "CHECK_SOURCE",
+      "target": "DAO Parsa Official Gazette",
+      "reason": "order pending expiration time extension"
+    }
+  }
+]
